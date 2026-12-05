@@ -20,9 +20,9 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pusatperizinan.com"),
-  title: "Pendirian PT Perseorangan — 1 Hari Jadi, Mulai Rp750rb | Gunara Consultant · PusatPerizinan.com",
+  title: "Pendirian PT Perseorangan — 1 Hari Jadi, Mulai Rp750rb | PusatPerizinan.com",
   description:
-    "PT Perseorangan sah dalam 1 hari kerja: cukup KTP + NPWP + alamat, tanpa notaris. NIB, Sertifikat Pendaftaran, dan Akta Perseorangan diurus penuh lewat jalur resmi OSS-RBA & Kemenkumham RI. Harga khusus mulai Rp750.000 dari normal Rp2.000.000. Tersertifikasi ISO 9001:2015, melayani 38 provinsi.",
+    "Pendirian PT Perseorangan resmi di PusatPerizinan.com — payung hukum GConsultant terdaftar Kemenkumham RI (AHU-038293.AH.01.30.Tahun 2024), ISO 9001:2015. PT sah 1 hari kerja: cukup KTP + NPWP + alamat, tanpa notaris. NIB + Sertifikat Pendaftaran + Akta via OSS-RBA. Bayar QRIS resmi, mulai Rp750.000 dari normal Rp2.000.000. Melayani 38 provinsi.",
   keywords: [
     "pendirian PT perseorangan",
     "perseroan perseorangan",
@@ -31,31 +31,70 @@ export const metadata: Metadata = {
     "sertifikat pendaftaran PT",
     "akta perseorangan",
     "PT tanpa notaris",
-    "badan hukum UMKM",
-    "Gunara Consultant",
+    "biaya pendirian PT perseorangan",
     "jasa pendirian PT murah",
+    "badan hukum UMKM",
+    "PT perseorangan OSS RBA",
+    "cara mendirikan PT sendiri",
+    "website company profile PT",
+    "sistem internal perusahaan",
+    "pusat perizinan",
     "pusatperizinan.com",
-    "gunara.web.id",
-    "Pusat Perizinan",
+    "PusatPerizinan",
+    "GConsultant",
+    "gconsultant.web.id",
+    "jasa perizinan usaha",
+    "konsultan perizinan terpercaya",
+    "PT perseorangan gratis konsultasi",
   ],
-  authors: [{ name: "Gunara Consultant" }],
-  alternates: { canonical: "/" },
+  authors: [{ name: "PusatPerizinan.com — GConsultant", url: "https://pusatperizinan.com" }],
+  creator: "PusatPerizinan.com",
+  publisher: "GConsultant (payung hukum PusatPerizinan.com)",
+  alternates: {
+    canonical: "/",
+    languages: { "id-ID": "/" },
+  },
+  category: "business",
   openGraph: {
-    title: "PT Perseorangan Sah dalam 1 Hari Kerja — Mulai Rp750rb | Gunara Consultant",
+    title: "PT Perseorangan Sah dalam 1 Hari Kerja — Mulai Rp750rb | PusatPerizinan.com",
     description:
-      "Cukup KTP + NPWP + alamat, tanpa notaris. NIB + Sertifikat Pendaftaran + Akta Perseorangan terbit via jalur resmi OSS-RBA & Kemenkumham RI. Konsultasi gratis via WhatsApp.",
-    siteName: "PusatPerizinan.com — Gunara Consultant",
+      "Cukup KTP + NPWP + alamat, tanpa notaris. NIB + Sertifikat Pendaftaran + Akta Perseorangan terbit via jalur resmi OSS-RBA & Kemenkumham RI. Payung hukum GConsultant — ISO 9001:2015. Bayar QRIS resmi. Konsultasi gratis via WhatsApp.",
+    siteName: "PusatPerizinan.com",
     url: "https://pusatperizinan.com",
     type: "website",
     locale: "id_ID",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Pendirian PT Perseorangan 1 hari jadi — PusatPerizinan.com",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PT Perseorangan Sah dalam 1 Hari — Gunara Consultant",
+    title: "PT Perseorangan Sah dalam 1 Hari — PusatPerizinan.com",
     description:
-      "Cukup KTP + NPWP + alamat. Mulai Rp750rb dari normal Rp2jt. Standar kelas dunia ISO 9001:2015.",
+      "Cukup KTP + NPWP + alamat. Mulai Rp750rb dari normal Rp2jt. Payung hukum GConsultant — ISO 9001:2015. Bayar QRIS resmi.",
+    images: ["/og-image.jpg"],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: { icon: "/logo.svg", apple: "/logo.svg" },
+  other: {
+    "geo.region": "ID-JB",
+    "geo.placename": "Tasikmalaya, Jakarta Selatan",
+  },
 };
 
 export const viewport: Viewport = {

@@ -39,7 +39,7 @@ const CHOICES: Record<
       "Banyak marketplace & mitra besar menolak legalitas kosong",
     ],
     waMsg:
-      "Halo Gunara Consultant! Saya selama ini usaha tanpa badan hukum dan ketinggalan banyak peluang. Saya mau segera punya *PT Perseorangan (mulai Rp750rb, 1 hari jadi)*. Mohon diproses hari ini!",
+      "Halo PusatPerizinan.com! Saya selama ini usaha tanpa badan hukum dan ketinggalan banyak peluang. Saya mau segera punya *PT Perseorangan (mulai Rp750rb, 1 hari jadi)*. Mohon diproses hari ini!",
   },
   "pt-perseorangan": {
     name: "PT Perseorangan",
@@ -60,7 +60,7 @@ const CHOICES: Record<
       "Untuk usaha mikro-kecil-menengah (modal maks Rp5 miliar)",
     ],
     waMsg:
-      "Halo Gunara Consultant! Saya PILIH *PT PERSEORANGAN (mulai Rp750rb, 1 hari jadi)*. Saya siap transfer ke BCA dan kirim KTP + NPWP + Alamat sekarang. Mohon diproses hari ini juga!",
+      "Halo PusatPerizinan.com! Saya PILIH *PT PERSEORANGAN (mulai Rp750rb, 1 hari jadi)*. Saya siap bayar via QRIS dan kirim KTP + NPWP + Alamat sekarang. Mohon diproses hari ini juga!",
     recommended: true,
   },
   "pt-notaris": {
@@ -81,7 +81,7 @@ const CHOICES: Record<
       "Bayar mahal untuk proteksi yang sama",
     ],
     waMsg:
-      "Halo Gunara Consultant! Saya tertarik mendirikan *PT biasa lewat notaris*. Mohon konsultasi dulu apakah lebih cocok PT Perseorangan atau PT biasa. Terima kasih!",
+      "Halo PusatPerizinan.com! Saya tertarik mendirikan *PT biasa lewat notaris*. Mohon konsultasi dulu apakah lebih cocok PT Perseorangan atau PT biasa. Terima kasih!",
   },
 };
 

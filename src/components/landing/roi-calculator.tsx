@@ -56,7 +56,7 @@ export function RoiCalculator() {
 
   const pct = Math.round((idx / (STEPS.length - 1)) * 100);
 
-  const waMsg = `Halo Gunara Consultant! Saya baru mencoba *Kalkulator Omzet 20X* di landing page: omzet saya sekarang ${fmt(current)}/bulan, potensinya jadi ${fmt(target)}/bulan dengan Paket Sultan 20X. Saya serius naik kelas — saya siap transfer ke BCA dan kirim KTP + NPWP + Alamat sekarang!`;
+  const waMsg = `Halo PusatPerizinan.com! Saya baru mencoba *Kalkulator Omzet 20X* di landing page: omzet saya sekarang ${fmt(current)}/bulan, potensinya jadi ${fmt(target)}/bulan dengan Paket Sultan 20X. Saya serius naik kelas — saya siap bayar via QRIS dan kirim KTP + NPWP + Alamat sekarang!`;
 
   return (
     <section className="relative overflow-hidden py-24 md:py-28">

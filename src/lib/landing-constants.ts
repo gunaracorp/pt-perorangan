@@ -1,21 +1,42 @@
+/** Brand utama — semua penjualan atas nama PusatPerizinan.com */
+export const BRAND = "PusatPerizinan.com";
+export const BRAND_SHORT = "PUSATPERIZINAN";
+export const BRAND_SUFFIX = ".COM";
+
+/** Payung hukum — badan usaha resmi di balik PusatPerizinan.com */
+export const LEGAL_UMBRELLA = "GConsultant";
+export const LEGAL_UMBRELLA_URL = "https://gconsultant.web.id";
+export const LEGAL_REG =
+  "AHU-038293.AH.01.30.Tahun 2024 (Kemenkumham RI)";
+
 export const WA_NUMBER = "6281316516524";
 export const WA_DISPLAY = "+62 813-1651-6524";
-export const BCA_ACCOUNT = "0860742187";
-export const BCA_NAME = "Gugun Gunara";
-export const EMAIL = "gunara@pusatperizinan.com";
+export const EMAIL = "halo@pusatperizinan.com";
 
-/** Jaringan domain resmi Gunara Consultant */
+/** Jaringan domain resmi PusatPerizinan.com */
 export const DOMAIN_MAIN = "pusatperizinan.com";
 export const DOMAIN_MAIN_URL = "https://pusatperizinan.com";
-export const DOMAIN_ALT = "gunara.web.id";
-export const DOMAIN_ALT_URL = "https://gunara.web.id";
+export const DOMAIN_ALT = "gconsultant.web.id";
+export const DOMAIN_ALT_URL = "https://gconsultant.web.id";
+
+/** QRIS resmi — SATU-SATUNYA kanal pembayaran, merchant terdaftar pusatperizinan.com.
+ *  Tidak ada rekening pribadi — semua pembayaran via QRIS nasional a.n. merchant. */
+export const QRIS_MERCHANT = "PusatPerizinan.com";
+export const QRIS_NMID = "ID1026629416698";
+export const QRIS_IMAGE = "/qris-pusatperizinan.jpg";
+
+/** Alamat kantor resmi — Kantor Pusat & Kantor Perwakilan */
+export const OFFICE_ADDRESS =
+  "Andalusia Garden Cluster Granada No.11, Jln. Abdi Negara II, Kota Tasikmalaya, Jawa Barat 46115";
+export const JAKARTA_ADDRESS =
+  "Indonesia Stock Exchange Tower 1 Level 3, Unit 304, Jl. Jend. Sudirman Kav 52-53, Senayan, Kebayoran Baru, Jakarta Selatan 12190";
 
 export function waLink(message: string) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export const WA_DEFAULT_MSG =
-  "Halo Gunara Consultant! Saya mau DAFTAR *Pendirian PT Perseorangan (1 hari jadi, mulai Rp750rb)*. Saya siap transfer dan kirim KTP + NPWP + Alamat hari ini. Mohon diproses sekarang!";
+  "Halo PusatPerizinan.com! Saya mau DAFTAR *Pendirian PT Perseorangan (1 hari jadi, mulai Rp750rb)*. Saya siap bayar via QRIS dan kirim KTP + NPWP + Alamat hari ini. Mohon diproses sekarang!";
 
 export const STATS = [
   { value: 500, suffix: "+", label: "Jenis Perizinan" },
@@ -58,14 +79,14 @@ export const DOC_REQUIREMENTS = [
 export const PROCESS_STEPS = [
   {
     num: "01",
-    title: "Transfer & Kirim 3 Dokumen",
-    desc: "Transfer ke rekening resmi kami, lalu kirim foto KTP, NPWP, dan alamat usaha via WhatsApp. Total waktu Anda: kurang dari 10 menit.",
+    title: "Bayar QRIS & Kirim 3 Dokumen",
+    desc: "Scan QRIS resmi PusatPerizinan.com (NMID bisa dicek), lalu kirim bukti bayar + foto KTP, NPWP, dan alamat usaha via WhatsApp. Total waktu Anda: kurang dari 10 menit.",
     tag: "10 MENIT SELESAI",
   },
   {
     num: "02",
     title: "Akta Perseorangan Kami Susun",
-    desc: "Tim Gunara Consultant menyusun Surat Pernyataan / Akta Pendirian PT Perseorangan Anda lengkap dengan pemetaan KBLI paling menguntungkan — Anda tidak mengerjakan apa pun.",
+    desc: "Tim GConsultant — payung hukum PusatPerizinan.com — menyusun Surat Pernyataan / Akta Pendirian PT Perseorangan Anda lengkap dengan pemetaan KBLI paling menguntungkan — Anda tidak mengerjakan apa pun.",
     tag: "DIURUS PAKAR",
   },
   {
@@ -99,7 +120,7 @@ export const PRICING_TIERS = [
     deliverables: [
       "NIB — Nomor Induk Berusaha via OSS-RBA",
       "Sertifikat Pendaftaran PT Perseorangan (jalur Kemenkumham)",
-      "Akta Perseorangan / Surat Pernyataan Pendirian — disusun Gunara Consultant",
+      "Akta Perseorangan / Surat Pernyataan Pendirian — disusun tim GConsultant",
       "Akun OSS aktif + pemetaan KBLI optimal",
       "Terbit 1×24 jam sejak dokumen & pembayaran lengkap",
       "Garansi proses ulang bila ditolak",
@@ -107,7 +128,7 @@ export const PRICING_TIERS = [
     featured: false,
     badge: "",
     ctaMsg:
-      "Halo Gunara Consultant! Saya PILIH *PAKET 1 — LEGALITAS PT PERSEORANGAN Rp750.000 (harga khusus dari Rp2.000.000)*. Saya siap transfer ke BCA dan kirim KTP + NPWP + Alamat sekarang. Mohon diproses 1 hari ini juga!",
+      "Halo PusatPerizinan.com! Saya PILIH *PAKET 1 — LEGALITAS PT PERSEORANGAN Rp750.000 (harga khusus dari Rp2.000.000)*. Saya siap bayar via QRIS dan kirim KTP + NPWP + Alamat sekarang. Mohon diproses 1 hari ini juga!",
   },
   {
     id: "legalitas-website",
@@ -129,7 +150,29 @@ export const PRICING_TIERS = [
     featured: true,
     badge: "PALING LARIS",
     ctaMsg:
-      "Halo Gunara Consultant! Saya PILIH *PAKET 2 — LEGALITAS + WEBSITE Rp1.500.000 (harga khusus dari Rp4.000.000)*. Saya siap transfer ke BCA dan kirim KTP + NPWP + Alamat sekarang. Mohon diproses 1 hari ini juga!",
+      "Halo PusatPerizinan.com! Saya PILIH *PAKET 2 — LEGALITAS + WEBSITE Rp1.500.000 (harga khusus dari Rp4.000.000)*. Saya siap bayar via QRIS dan kirim KTP + NPWP + Alamat sekarang. Mohon diproses 1 hari ini juga!",
+  },
+  {
+    id: "pt-website-sistem",
+    name: "Paket PT Website & Sistem Internal",
+    subtitle: "PT Sah + Website + Sistem Internal Perusahaan",
+    price: "3.000.000",
+    oldPrice: "10.000.000",
+    tagline: "Satu paket lengkap: legalitas, etalase online, dan sistem kelola perusahaan",
+    deliverables: [
+      "SEMUA isi Paket Legalitas (NIB, Sertifikat Pendaftaran, Akta Perseorangan)",
+      "Website company profile profesional atas nama PT Anda",
+      "Domain sendiri + hosting aktif 1 tahun",
+      "SISTEM INTERNAL PERUSAHAAN: dashboard kelola karyawan, absensi, cuti, dan arsip dokumen",
+      "Modul invoice/faktur otomatis berlogo PT + rekap keuangan sederhana",
+      "Email bisnis profesional @namaPT Anda",
+      "Training pemanfaatan sistem + pendampingan penuh 30 hari",
+      "Garansi proses ulang bila ditolak",
+    ],
+    featured: false,
+    badge: "PROMO DARI 10JT → 3JT",
+    ctaMsg:
+      "Halo PusatPerizinan.com! Saya PILIH *PAKET 3 — PT + WEBSITE + SISTEM INTERNAL PERUSAHAAN Rp3.000.000 (harga promo dari Rp10.000.000)*. Saya siap bayar via QRIS dan kirim KTP + NPWP + Alamat sekarang. Mohon diproses 1 hari ini juga!",
   },
   {
     id: "sultan-20x",
@@ -150,7 +193,7 @@ export const PRICING_TIERS = [
     featured: false,
     badge: "GARANSI OMZET",
     ctaMsg:
-      "Halo Gunara Consultant! Saya PILIH *PAKET 3 — SULTAN 20X Rp5.000.000 (total nilai Rp13.500.000, ada garansi omzet)*. Saya serius naik kelas dan siap transfer + kirim KTP + NPWP + Alamat sekarang!",
+      "Halo PusatPerizinan.com! Saya PILIH *PAKET 4 — SULTAN 20X Rp5.000.000 (total nilai Rp13.500.000, ada garansi omzet)*. Saya serius naik kelas dan siap bayar via QRIS + kirim KTP + NPWP + Alamat sekarang!",
   },
 ];
 
@@ -169,7 +212,7 @@ export const LIVE_FEED = [
 export const TESTIMONIALS = [
   {
     quote:
-      "Transfer pagi, kirim KTP dan NPWP siangnya — besoknya NIB dan Sertifikat Pendaftaran PT sudah di WhatsApp saya. Sekarang nama usaha saya pakai PT, klien korporat jauh lebih percaya.",
+      "Bayar QRIS pagi, kirim KTP dan NPWP siangnya — besoknya NIB dan Sertifikat Pendaftaran PT sudah di WhatsApp saya. Sekarang nama usaha saya pakai PT, klien korporat jauh lebih percaya.",
     name: "Dedi Kurniawan",
     role: "Owner PT Katering Nusantara — Tasikmalaya",
     initials: "DK",
@@ -177,7 +220,7 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      "Awalnya saya kira buat PT harus ke notaris dan bayar jutaan. Ternyata lewat Gunara cukup 750rb, 1 hari jadi, tanpa keluar rumah. KTP, NPWP, alamat — segitu doang syaratnya.",
+      "Awalnya saya kira buat PT harus ke notaris dan bayar jutaan. Ternyata lewat PusatPerizinan.com cukup 750rb, 1 hari jadi, tanpa keluar rumah. KTP, NPWP, alamat — segitu doang syaratnya.",
     name: "Ratna Sari",
     role: "Founder PT Fashion Brand — Bandung",
     initials: "RS",
@@ -185,7 +228,7 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      "Butuh badan hukum cepat untuk tender Senin. Hubungi Gunara Kamis, transfer Kamis juga — Jumat sore semua dokumen PT saya sudah sah. Presisi, cepat, tidak ada drama.",
+      "Butuh badan hukum cepat untuk tender Senin. Hubungi PusatPerizinan.com Kamis, bayar QRIS Kamis juga — Jumat sore semua dokumen PT saya sudah sah. Presisi, cepat, tidak ada drama.",
     name: "Hendra Gunawan",
     role: "Direktur PT Konstruksi — Semarang",
     initials: "HG",
@@ -209,7 +252,7 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      "Yang bikin tenang: rekeningnya jelas satu-satunya BCA a.n. Gugun Gunara, ada kontrak, ada laporan progres. Terasa dilayani bank premium, bukan calo perizinan.",
+      "Yang bikin tenang: bayarnya cuma satu — QRIS resmi a.n. PusatPerizinan.com dengan NMID yang bisa diverifikasi, tanpa rekening pribadi. Ada kontrak, ada laporan progres. Terasa dilayani bank premium, bukan calo perizinan.",
     name: "Fitri Handayani",
     role: "Owner PT Salon & Spa — Yogyakarta",
     initials: "FH",
@@ -224,7 +267,7 @@ export const FAQS = [
   },
   {
     q: "Benarkah bisa jadi dalam 1 hari?",
-    a: "Benar. Karena tidak memakai akta notaris, seluruh proses berjalan di sistem OSS-RBA. Begitu Anda transfer dan kirim 3 dokumen (KTP, NPWP, alamat usaha), tim kami menyusun akta perseorangan dan mendaftarkan hari itu juga — NIB dan Sertifikat Pendaftaran terbit dalam 1×24 jam sejak dokumen lengkap. Selama 15+ tahun tingkat keberhasilan kami 98%.",
+    a: "Benar. Karena tidak memakai akta notaris, seluruh proses berjalan di sistem OSS-RBA. Begitu Anda bayar via QRIS dan kirim 3 dokumen (KTP, NPWP, alamat usaha), tim kami menyusun akta perseorangan dan mendaftarkan hari itu juga — NIB dan Sertifikat Pendaftaran terbit dalam 1×24 jam sejak dokumen lengkap. Selama 15+ tahun tingkat keberhasilan kami 98%.",
   },
   {
     q: "Syaratnya apa saja? Apakah rumit?",
@@ -232,7 +275,7 @@ export const FAQS = [
   },
   {
     q: "Apa saja yang saya terima di Paket Legalitas Rp750rb?",
-    a: "Anda menerima: (1) NIB — Nomor Induk Berusaha via OSS-RBA yang sekaligus jadi akta pendirian dan SK pengesahan, (2) Sertifikat Pendaftaran PT Perseorangan dari jalur Kemenkumham, (3) Akta Perseorangan / Surat Pernyataan Pendirian yang disusun Gunara Consultant, plus akun OSS aktif dan pemetaan KBLI paling menguntungkan. Semua dokumen resmi, bisa dicek keabsahannya kapan pun.",
+    a: "Anda menerima: (1) NIB — Nomor Induk Berusaha via OSS-RBA yang sekaligus jadi akta pendirian dan SK pengesahan, (2) Sertifikat Pendaftaran PT Perseorangan dari jalur Kemenkumham, (3) Akta Perseorangan / Surat Pernyataan Pendirian yang disusun tim GConsultant sebagai payung hukum PusatPerizinan.com, plus akun OSS aktif dan pemetaan KBLI paling menguntungkan. Semua dokumen resmi, bisa dicek keabsahannya kapan pun.",
   },
   {
     q: "Apa bedanya dengan PT biasa lewat notaris?",
@@ -243,8 +286,16 @@ export const FAQS = [
     a: "Paket ini menggabungkan legalitas + website + branding + media sosial + ALL TOOLS OMZET 20X senilai Rp5 juta plus pendampingan strategi 1-on-1. Aturannya jelas: Anda mengikuti roadmap dan aturan yang kami tetapkan. Selama aturan diikuti dan omzet belum naik, kami ULANGI pendampingan tanpa biaya tambahan sampai omzet Anda naik. Kami menang hanya jika Anda menang.",
   },
   {
-    q: "Ke rekening mana saya harus transfer?",
-    a: "HANYA ke rekening resmi satu-satunya kami: BANK BCA 0860742187 a.n. Gugun Gunara. Setelah transfer, kirim bukti transfer + foto KTP, NPWP, dan alamat ke WhatsApp resmi kami — proses 1 hari langsung dimulai. Bila ada pihak meminta transfer ke rekening berbeda dengan mengatasnamakan kami, itu penipuan — laporkan segera.",
+    q: "Apa isi Sistem Internal Perusahaan di Paket PT Website & Sistem Internal Rp3 juta?",
+    a: "Anda menerima sistem internal siap pakai untuk menjalankan PT Anda: dashboard kelola data karyawan, absensi dan cuti online, arsip dokumen legal, serta modul invoice/faktur berlogo PT dengan rekap keuangan sederhana. Kami pasang lengkap, sesuaikan dengan nama PT Anda, latih cara pakainya, dan dampingi penuh selama 30 hari. Paket ini juga mencakup PT Perseorangan sah 1 hari + website company profile + domain — nilai normal Rp10 juta, harga promo Rp3 juta.",
+  },
+  {
+    q: "Bagaimana cara pembayarannya?",
+    a: "Pembayaran HANYA via QRIS resmi atas nama merchant PUSATPERIZINAN.COM — NMID ID1026629416698, terdaftar di sistem QRIS nasional. Scan dengan GoPay, OVO, DANA, ShopeePay, LinkAja, atau m-banking apa pun. Kami TIDAK PERNAH memakai rekening pribadi, rekening perantara, atau transfer ke nama individu. Setelah bayar, kirim bukti + KTP, NPWP, dan alamat ke WhatsApp resmi kami — proses 1 hari langsung dimulai. Bila ada pihak meminta transfer ke rekening pribadi dengan mengatasnamakan kami, itu penipuan — laporkan segera.",
+  },
+  {
+    q: "Apakah PusatPerizinan.com legal dan tepercaya?",
+    a: "Ya. PusatPerizinan.com beroperasi di bawah payung hukum GConsultant — badan usaha resmi terdaftar di Kemenkumham RI (AHU-038293.AH.01.30.Tahun 2024) dengan sistem mutu tersertifikasi ISO 9001:2015. Kantor pusat di Kota Tasikmalaya dan kantor perwakilan di Jakarta Selatan. Seluruh proses dilakukan melalui jalur resmi pemerintah — tanpa jalan pintas ilegal.",
   },
   {
     q: "Apakah dokumen KTP dan NPWP saya aman?",

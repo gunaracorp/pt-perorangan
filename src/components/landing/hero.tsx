@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { GoldParticles } from "./particles";
 import { Counter, useTilt, SplitWords, Magnetic } from "./reveal";
-import { STATS, waLink, WA_DEFAULT_MSG, BCA_ACCOUNT, BCA_NAME } from "@/lib/landing-constants";
+import { STATS, waLink, WA_DEFAULT_MSG, QRIS_NMID, QRIS_MERCHANT } from "@/lib/landing-constants";
 
 const AVATARS = [
   { initials: "DK", bg: "from-[#5B21B6] to-[#4C1D95]" },
@@ -109,7 +109,7 @@ export function Hero() {
               href="#paket"
               className="glass gold-hairline flex items-center justify-center gap-2 rounded-full px-8 py-4 text-[15px] font-semibold text-[#241A4F] transition-all duration-300 hover:bg-[#7C3AED]/10 hover:text-[#6D28D9]"
             >
-              Lihat 3 Paket & Harga
+              Lihat 4 Paket & Harga
               <ArrowDown className="h-4 w-4 animate-bounce" />
             </a>
           </div>
@@ -252,12 +252,12 @@ export function Hero() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[10px] font-bold tracking-[0.2em] text-[#25D366]">
-                      TRANSFER RESMI KE
+                      PEMBAYARAN RESMI VIA
                     </p>
-                    <p className="mt-1 font-mono text-sm font-bold tracking-wider text-[#241A4F]">
-                      BCA {BCA_ACCOUNT}
+                    <p className="mt-1 text-sm font-bold tracking-wide text-[#241A4F]">
+                      QRIS {QRIS_MERCHANT.toUpperCase()}
                     </p>
-                    <p className="text-[10px] text-[#241A4F]/55">a.n. {BCA_NAME}</p>
+                    <p className="text-[10px] text-[#241A4F]/55">NMID {QRIS_NMID} · tanpa rekening pribadi</p>
                   </div>
                   <ShieldCheck className="h-8 w-8 text-[#25D366]/80" />
                 </div>
@@ -269,10 +269,10 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="btn-gold mt-6 flex items-center justify-center gap-2 rounded-full py-3.5 text-sm font-bold"
               >
-                Transfer Sekarang — PT Sah Besok
+                Bayar via QRIS — PT Sah Besok
               </a>
               <p className="mt-3 text-center text-[10px] text-[#241A4F]/40">
-                Transfer + kirim KTP, NPWP, alamat hari ini → 1 hari langsung jadi PT
+                Bayar QRIS + kirim KTP, NPWP, alamat hari ini → 1 hari langsung jadi PT
               </p>
             </div>
           </div>

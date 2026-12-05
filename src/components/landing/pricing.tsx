@@ -67,7 +67,7 @@ function TierCard({ tier }: { tier: (typeof PRICING_TIERS)[number] }) {
       )}
       <div
         ref={spotRef}
-        className={`spotlight-card relative flex h-full flex-col rounded-3xl p-7 md:p-8 ${
+        className={`spotlight-card relative flex h-full flex-col rounded-3xl p-6 ${
           tier.featured
             ? "glass-strong gold-hairline glow-gold"
             : "glass gold-hairline"
@@ -97,7 +97,7 @@ function TierCard({ tier }: { tier: (typeof PRICING_TIERS)[number] }) {
         <div className="mt-1 flex items-end gap-1.5">
           <span className="text-sm text-[#241A4F]/60">Rp</span>
           <span
-            className={`font-serif-lux text-[2.6rem] font-bold leading-none ${
+            className={`font-serif-lux text-[2.05rem] font-bold leading-none ${
               tier.featured ? "text-gold-grad" : "text-[#241A4F]"
             }`}
           >
@@ -130,14 +130,14 @@ function TierCard({ tier }: { tier: (typeof PRICING_TIERS)[number] }) {
           href={waLink(tier.ctaMsg)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`mt-8 flex items-center justify-center rounded-full py-3.5 text-sm font-bold ${
+          className={`mt-6 flex items-center justify-center rounded-full py-3.5 text-sm font-bold ${
             tier.featured ? "btn-gold" : "glass gold-hairline text-[#6D28D9] hover:bg-[#7C3AED]/10"
           }`}
         >
-          Ambil Paket Ini — Transfer Sekarang
+          Ambil Paket Ini — Bayar via QRIS
         </a>
         <p className="mt-3 text-center text-[10px] leading-relaxed text-[#241A4F]/40">
-          Transfer + kirim KTP, NPWP, alamat → proses 1 hari langsung jalan
+          Bayar QRIS + kirim KTP, NPWP, alamat → proses 1 hari langsung jalan
         </p>
       </div>
     </div>
@@ -156,7 +156,7 @@ export function Pricing() {
             PILIH SENJATA ANDA
           </p>
           <h2 className="font-serif-lux mt-4 text-3xl font-bold leading-tight text-[#241A4F] md:text-5xl">
-            3 Paket <span className="text-gold-grad italic">Harga Khusus</span> Hari Ini
+            4 Paket <span className="text-gold-grad italic">Harga Khusus</span> Hari Ini
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-[#241A4F]/60">
             Diskon besar berlaku untuk pendaftar bulan ini. Besok harga bisa kembali
@@ -195,7 +195,7 @@ export function Pricing() {
         </Reveal>
 
         {/* tiers */}
-        <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-6 lg:gap-8">
+        <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-6 xl:grid-cols-4 xl:gap-5">
           {PRICING_TIERS.map((tier, i) => (
             <Reveal key={tier.id} delay={i * 130} variant="scale">
               <TierCard tier={tier} />
@@ -208,7 +208,7 @@ export function Pricing() {
           <div className="glass-strong gold-hairline relative mx-auto max-w-4xl overflow-hidden rounded-3xl px-7 py-9 text-center md:px-12">
             <div className="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#25D366]/10 blur-3xl" />
             <p className="text-[10px] font-bold tracking-[0.3em] text-[#4ade80]">
-              JAMINAN GANDA GUNARA
+              JAMINAN GANDA PUSATPERIZINAN.COM
             </p>
             <p className="font-serif-lux mx-auto mt-4 max-w-2xl text-xl font-medium leading-relaxed text-[#241A4F]/90 md:text-2xl">
               Garansi 1: PT ditolak bukan karena dokumen Anda?{" "}

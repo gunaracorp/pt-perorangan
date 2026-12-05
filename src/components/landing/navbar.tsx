@@ -65,17 +65,17 @@ export function Navbar() {
       />
 
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-[72px] md:px-8">
-        <a href="#" className="group flex items-center gap-3" aria-label="Gunara Consultant">
+        <a href="#" className="group flex items-center gap-3" aria-label="PusatPerizinan.com">
           <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#7C3AED]/40 bg-gradient-to-br from-[#F1ECFE] to-[#F3F0FE]">
-            <span className="font-serif-lux text-gold-grad text-xl font-bold">G</span>
+            <span className="font-serif-lux text-gold-grad text-xl font-bold">P</span>
             <span className="absolute inset-0 rounded-full bg-[#7C3AED]/10 blur-md transition-opacity group-hover:opacity-100" />
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-serif-lux text-[15px] font-semibold tracking-[0.18em] text-[#241A4F]">
-              GUNARA
+              PUSATPERIZINAN
             </span>
             <span className="mt-1 text-[8px] tracking-[0.4em] text-[#7C3AED]/80">
-              CONSULTANT
+              .COM · GCONSULTANT
             </span>
           </span>
         </a>

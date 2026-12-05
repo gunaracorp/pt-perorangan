@@ -30,7 +30,7 @@ export function FloatingWhatsApp() {
       href={waLink(WA_DEFAULT_MSG)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat WhatsApp dengan Gunara Consultant"
+      aria-label="Chat WhatsApp dengan PusatPerizinan.com"
       className="group fixed bottom-24 right-5 z-40 flex items-center gap-3 opacity-0 transition-transform duration-700 md:bottom-7 md:right-7"
       style={{ transform: "translateY(24px)" }}
     >

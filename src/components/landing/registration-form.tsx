@@ -41,7 +41,7 @@ export function RegistrationForm() {
     setError("");
 
     const msg = [
-      "Halo Gunara Consultant! Saya mendaftar via Landing Page PT Perseorangan:",
+      "Halo PusatPerizinan.com! Saya mendaftar via Landing Page PT Perseorangan:",
       "",
       `• Nama: ${name.trim()}`,
       `• No. WhatsApp: ${phone.trim()}`,
@@ -49,7 +49,7 @@ export function RegistrationForm() {
       `• Bidang usaha: ${biz}`,
       note.trim() ? `• Catatan: ${note.trim()}` : "",
       "",
-      "Saya siap transfer ke BCA dan segera kirim 3 dokumen (KTP, NPWP, alamat usaha). Mohon diproses hari ini supaya PT saya jadi dalam 1 hari!",
+      "Saya siap bayar via QRIS PusatPerizinan.com dan segera kirim 3 dokumen (KTP, NPWP, alamat usaha). Mohon diproses hari ini supaya PT saya jadi dalam 1 hari!",
     ]
       .filter(Boolean)
       .join("\n");
@@ -105,7 +105,7 @@ export function RegistrationForm() {
               <span className="text-xs leading-relaxed text-[#241A4F]/65">
                 Setelah kirim form:{" "}
                 <span className="font-semibold text-[#6D28D9]">
-                  transfer ke BCA + foto KTP, NPWP, alamat
+                  bayar QRIS + foto KTP, NPWP, alamat
                 </span>{" "}
                 — dikirim ke WhatsApp {WA_DISPLAY}
               </span>
@@ -188,7 +188,7 @@ export function RegistrationForm() {
                               active ? "text-[#6D28D9]" : "text-[#241A4F]/80"
                             }`}
                           >
-                            {t.id === "sultan-20x" ? "Sultan 20X" : t.id === "legalitas-website" ? "Legalitas + Web" : "Legalitas"}
+                            {t.id === "sultan-20x" ? "Sultan 20X" : t.id === "legalitas-website" ? "Legalitas + Web" : t.id === "pt-website-sistem" ? "PT + Web + Sistem" : "Legalitas"}
                           </span>
                           <span className="mt-1 flex items-center gap-1">
                             <span className={`text-sm font-bold ${active ? "text-gold-grad" : "text-[#241A4F]/70"}`}>
@@ -252,8 +252,8 @@ export function RegistrationForm() {
 
                 <p className="text-center text-[11px] leading-relaxed text-[#241A4F]/40">
                   Dengan mengirim, Anda diarahkan ke WhatsApp resmi kami ({WA_DISPLAY}).
-                  Pembayaran hanya ke rekening resmi BCA a.n. Gugun Gunara — proses 1 hari
-                  dimulai setelah transfer & dokumen lengkap.
+                  Pembayaran hanya via QRIS resmi a.n. PusatPerizinan.com — tanpa rekening
+                  pribadi. Proses 1 hari dimulai setelah bayar & dokumen lengkap.
                 </p>
               </div>
             </form>

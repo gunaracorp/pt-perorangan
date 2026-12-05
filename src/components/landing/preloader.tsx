@@ -48,13 +48,13 @@ export function Preloader() {
         </div>
         <div className="preloader-logo flex flex-col items-center">
           <span className="font-serif-lux text-gold-grad text-5xl font-bold md:text-6xl">
-            G
+            P
           </span>
           <span className="font-serif-lux mt-3 text-sm tracking-[0.32em] text-[#241A4F]/90 md:text-base">
-            GUNARA
+            PUSATPERIZINAN
           </span>
           <span className="mt-2 text-[10px] tracking-[0.42em] text-[#7C3AED]/80">
-            CONSULTANT
+            .COM · GCONSULTANT
           </span>
         </div>
       </div>

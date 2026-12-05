@@ -16,7 +16,7 @@ const CARDS = [
   {
     icon: Zap,
     title: "1 Hari Kerja — Langsung Jadi",
-    desc: "Transfer pagi, kirim KTP + NPWP + alamat siangnya — besoknya NIB dan Sertifikat Pendaftaran PT Anda sudah sah. Tanpa antre, tanpa drama birokrasi.",
+    desc: "Bayar QRIS pagi, kirim KTP + NPWP + alamat siangnya — besoknya NIB dan Sertifikat Pendaftaran PT Anda sudah sah. Tanpa antre, tanpa drama birokrasi.",
     span: "md:col-span-2",
     big: true,
   },
@@ -80,8 +80,8 @@ export function Advantages() {
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-[#241A4F]/60">
             Semua keuntungan badan hukum PT — tanpa biaya notaris, tanpa mitra, tanpa
-            modal ratusan juta. Diurus Gunara Consultant, tersertifikasi ISO 9001:2015,
-            berakar dari Mic Kinsey sejak 2009.
+            modal ratusan juta. Diurus PusatPerizinan.com di bawah payung hukum
+            GConsultant, tersertifikasi ISO 9001:2015, berakar dari Mic Kinsey sejak 2009.
           </p>
         </Reveal>
 
@@ -158,7 +158,7 @@ export function Advantages() {
                   berbisnis besar.”
                 </p>
                 <p className="mt-4 text-sm text-[#241A4F]/50">
-                  — Gugun Gunara, Pendiri & Direktur Utama
+                  — Gugun Gunara, Pendiri & Direktur Utama GConsultant · PusatPerizinan.com
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-4 text-center">

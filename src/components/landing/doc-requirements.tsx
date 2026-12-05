@@ -19,7 +19,7 @@ export function DocRequirements() {
             SYARAT PALING MUDAH DI INDONESIA
           </p>
           <h2 className="font-serif-lux mt-4 text-3xl font-bold leading-tight text-[#241A4F] md:text-5xl">
-            <span className="text-gold-grad italic">3 Dokumen.</span> 1 Transfer.{" "}
+            <span className="text-gold-grad italic">3 Dokumen.</span> 1 Scan QRIS.{" "}
             <span className="text-gold-grad italic">Besok Sah.</span>
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-[#241A4F]/60">
@@ -70,7 +70,7 @@ export function DocRequirements() {
               </div>
               <div>
                 <p className="text-sm font-bold text-[#241A4F]">
-                  Rumus cepat: Transfer + KTP + NPWP + Alamat = PT sah besok
+                  Rumus cepat: Bayar QRIS + KTP + NPWP + Alamat = PT sah besok
                 </p>
                 <p className="mt-1 text-xs text-[#241A4F]/55">
                   Semakin cepat dokumen masuk, semakin cepat PT Anda terbit — 1×24 jam.

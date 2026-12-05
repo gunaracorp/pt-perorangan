@@ -1,8 +1,23 @@
 "use client";
 
-import { Globe, Mail, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { Globe, Mail, MapPin, ShieldCheck, Sparkles, QrCode } from "lucide-react";
 import { Reveal } from "./reveal";
-import { waLink, WA_DEFAULT_MSG, WA_DISPLAY, EMAIL, BCA_ACCOUNT, BCA_NAME, DOMAIN_MAIN, DOMAIN_MAIN_URL, DOMAIN_ALT, DOMAIN_ALT_URL } from "@/lib/landing-constants";
+import {
+  waLink,
+  WA_DEFAULT_MSG,
+  WA_DISPLAY,
+  EMAIL,
+  DOMAIN_MAIN,
+  DOMAIN_MAIN_URL,
+  DOMAIN_ALT,
+  DOMAIN_ALT_URL,
+  QRIS_MERCHANT,
+  QRIS_NMID,
+  OFFICE_ADDRESS,
+  JAKARTA_ADDRESS,
+  LEGAL_UMBRELLA,
+  LEGAL_REG,
+} from "@/lib/landing-constants";
 
 export function FinalCta() {
   return (
@@ -80,21 +95,23 @@ export function Footer() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#7C3AED]/40 bg-gradient-to-br from-[#F1ECFE] to-[#F3F0FE]">
-                <span className="font-serif-lux text-gold-grad text-xl font-bold">G</span>
+                <span className="font-serif-lux text-gold-grad text-xl font-bold">P</span>
               </span>
               <div className="leading-none">
                 <p className="font-serif-lux text-[15px] font-semibold tracking-[0.18em] text-[#241A4F]">
-                  GUNARA
+                  PUSATPERIZINAN
                 </p>
                 <p className="mt-1 text-[8px] tracking-[0.4em] text-[#7C3AED]/80">
-                  CONSULTANT
+                  .COM · GCONSULTANT
                 </p>
               </div>
             </div>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-[#241A4F]/55">
-              Pusat perizinan terlengkap di Asia. Berakar dari Mic Kinsey sejak 2009,
+              Gerbang legalitas bisnis Indonesia — gerbang utama jaringan{" "}
+              {LEGAL_UMBRELLA}. Beroperasi di bawah payung hukum badan usaha resmi,
               tersertifikasi ISO 9001:2015, melayani 38 provinsi Indonesia dengan 500+
-              jenis perizinan.
+              jenis perizinan. Semua pembayaran aman via QRIS resmi atas nama{" "}
+              {QRIS_MERCHANT} — tanpa rekening pribadi.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <span className="rounded-full border border-[#7C3AED]/25 bg-[#7C3AED]/5 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#7C3AED]">
@@ -104,7 +121,7 @@ export function Footer() {
                 KEMENKUMHAM RI
               </span>
               <span className="rounded-full border border-[#7C3AED]/25 bg-[#7C3AED]/5 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#7C3AED]">
-                MIC KINSEY · 2009
+                PAYUNG HUKUM {LEGAL_UMBRELLA.toUpperCase()}
               </span>
             </div>
           </div>
@@ -112,14 +129,21 @@ export function Footer() {
           {/* contact */}
           <div>
             <h4 className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#7C3AED]">
-              Kontak Resmi
+              Kontak & Kantor Resmi
             </h4>
             <ul className="mt-5 flex flex-col gap-3.5 text-sm text-[#241A4F]/60">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]/70" />
                 <span>
-                  Andalusia Garden Cluster Granada No.11, Jln. Abdi Negara II, Kota
-                  Tasikmalaya, Jawa Barat 46115
+                  <span className="font-semibold text-[#241A4F]/80">Kantor Pusat — Tasikmalaya:</span>{" "}
+                  {OFFICE_ADDRESS}
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]/70" />
+                <span>
+                  <span className="font-semibold text-[#241A4F]/80">Kantor Perwakilan — Jakarta:</span>{" "}
+                  {JAKARTA_ADDRESS}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -153,7 +177,7 @@ export function Footer() {
                   >
                     {DOMAIN_ALT}
                   </a>
-                  <span className="text-[#241A4F]/40"> — jaringan resmi kami</span>
+                  <span className="text-[#241A4F]/40"> — situs resmi payung hukum {LEGAL_UMBRELLA}</span>
                 </span>
               </li>
             </ul>
@@ -165,22 +189,31 @@ export function Footer() {
               Pembayaran Resmi
             </h4>
             <div className="glass gold-hairline mt-5 rounded-xl px-4 py-4">
-              <p className="font-mono text-sm font-bold tracking-[0.12em] text-[#6D28D9]">
-                BCA {BCA_ACCOUNT}
+              <div className="flex items-center gap-2.5">
+                <QrCode className="h-5 w-5 shrink-0 text-[#7C3AED]" />
+                <p className="text-sm font-bold text-[#241A4F]">
+                  QRIS {QRIS_MERCHANT}
+                </p>
+              </div>
+              <p className="mt-2 font-mono text-xs font-bold tracking-[0.12em] text-[#6D28D9]">
+                NMID {QRIS_NMID}
               </p>
-              <p className="mt-1 text-xs text-[#241A4F]/55">a.n. {BCA_NAME}</p>
+              <p className="mt-1 text-xs text-[#241A4F]/55">
+                GoPay · OVO · DANA · ShopeePay · m-banking semua bank
+              </p>
             </div>
             <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-[#241A4F]/40">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#25D366]/70" />
-              Pembayaran aman hanya ke rekening resmi di atas. Waspadai penipuan.
+              Satu-satunya kanal pembayaran resmi. Kami tidak pernah memakai rekening
+              pribadi. Waspadai penipuan.
             </p>
           </div>
         </div>
 
         <div className="mt-12 border-t border-[#7C3AED]/10 pt-7">
           <p className="text-center text-xs leading-relaxed text-[#241A4F]/40">
-            © 2026 Gunara Consultant. Seluruh hak cipta dilindungi. Berbadan usaha resmi
-            terdaftar Kemenkumham RI (AHU-038293.AH.01.30.Tahun 2024) ·{" "}
+            © 2026 {DOMAIN_MAIN}. Seluruh hak cipta dilindungi. Beroperasi di bawah payung
+            hukum {LEGAL_UMBRELLA} — badan usaha resmi terdaftar Kemenkumham RI ({LEGAL_REG}) ·{" "}
             <a href={DOMAIN_MAIN_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95]">
               {DOMAIN_MAIN}
             </a>{" "}
@@ -190,8 +223,8 @@ export function Footer() {
             </a>
           </p>
           <p className="mt-2 text-center text-[11px] text-[#241A4F]/30">
-            Website resmi Gunara Consultant. Pembayaran hanya ke rekening BCA{" "}
-            {BCA_ACCOUNT} a.n. {BCA_NAME}. WhatsApp {WA_DISPLAY}.
+            Website resmi {DOMAIN_MAIN}. Pembayaran hanya via QRIS resmi NMID {QRIS_NMID} a.n.{" "}
+            {QRIS_MERCHANT}. WhatsApp {WA_DISPLAY}.
           </p>
         </div>
       </div>

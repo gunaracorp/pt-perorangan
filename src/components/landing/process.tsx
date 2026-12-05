@@ -21,7 +21,7 @@ const RESULTS = [
     icon: ScrollText,
     code: "AKTA",
     title: "Akta Perseorangan",
-    note: "Disusun langsung oleh tim Gunara Consultant",
+    note: "Disusun langsung oleh tim GConsultant — payung hukum PusatPerizinan.com",
   },
 ];
 
@@ -64,7 +64,7 @@ export function Process() {
             ALUR CEPAT TERSERTIFIKASI ISO 9001:2015
           </p>
           <h2 className="font-serif-lux mt-4 text-3xl font-bold leading-tight text-[#241A4F] md:text-5xl">
-            Transfer Hari Ini,{" "}
+            Bayar Hari Ini,{" "}
             <span className="text-gold-grad italic">PT Sah Besok</span>
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-[#241A4F]/60">

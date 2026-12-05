@@ -16,39 +16,79 @@ import { FinalCta, Footer } from "@/components/landing/footer-cta";
 import { FloatingWhatsApp, CursorGlow } from "@/components/landing/floating";
 import { LiveFeed } from "@/components/landing/live-feed";
 import { StickyCta } from "@/components/landing/sticky-cta";
-import { FAQS, PRICING_TIERS, EMAIL, DOMAIN_MAIN_URL, DOMAIN_ALT_URL } from "@/lib/landing-constants";
+import { FAQS, PRICING_TIERS, EMAIL, DOMAIN_MAIN_URL, DOMAIN_ALT_URL, WA_NUMBER, QRIS_NMID, OFFICE_ADDRESS, JAKARTA_ADDRESS } from "@/lib/landing-constants";
 
-/* V10 — structured data: Organization + Product offers + FAQ */
+/* Structured data: Organization + WebSite + Product offers + FAQ */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      name: "Gunara Consultant",
+      "@id": `${DOMAIN_MAIN_URL}/#organization`,
+      name: "PusatPerizinan.com",
+      legalName: "GConsultant — Payung Hukum PusatPerizinan.com",
       url: DOMAIN_MAIN_URL,
       email: EMAIL,
+      telephone: `+${WA_NUMBER}`,
+      description:
+        "PusatPerizinan.com — jasa pendirian PT Perseorangan, perizinan usaha, website company profile, dan sistem internal perusahaan. Di bawah payung hukum GConsultant (terdaftar Kemenkumham RI, ISO 9001:2015). Melayani 38 provinsi Indonesia.",
+      logo: `${DOMAIN_MAIN_URL}/logo.svg`,
+      image: `${DOMAIN_MAIN_URL}/og-image.jpg`,
       sameAs: [DOMAIN_MAIN_URL, DOMAIN_ALT_URL],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Andalusia Garden Cluster Granada No.11, Jln. Abdi Negara II",
-        addressLocality: "Tasikmalaya",
-        addressRegion: "Jawa Barat",
-        postalCode: "46115",
-        addressCountry: "ID",
+      parentOrganization: {
+        "@type": "Organization",
+        name: "GConsultant",
+        url: DOMAIN_ALT_URL,
       },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: `+${WA_NUMBER}`,
+          contactType: "customer service",
+          availableLanguage: ["id"],
+        },
+      ],
+      address: [
+        {
+          "@type": "PostalAddress",
+          streetAddress: "Andalusia Garden Cluster Granada No.11, Jln. Abdi Negara II",
+          addressLocality: "Tasikmalaya",
+          addressRegion: "Jawa Barat",
+          postalCode: "46115",
+          addressCountry: "ID",
+        },
+        {
+          "@type": "PostalAddress",
+          streetAddress: "Indonesia Stock Exchange Tower 1 Level 3, Unit 304, Jl. Jend. Sudirman Kav 52-53, Senayan",
+          addressLocality: "Jakarta Selatan",
+          addressRegion: "DKI Jakarta",
+          postalCode: "12190",
+          addressCountry: "ID",
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${DOMAIN_MAIN_URL}/#website`,
+      name: "PusatPerizinan.com",
+      url: DOMAIN_MAIN_URL,
+      inLanguage: "id-ID",
+      publisher: { "@id": `${DOMAIN_MAIN_URL}/#organization` },
     },
     {
       "@type": "Product",
-      name: "Jasa Pendirian PT Perseorangan — Gunara Consultant",
+      name: "Jasa Pendirian PT Perseorangan — PusatPerizinan.com",
       description:
-        "Pendirian PT Perseorangan (Perseroan Perseorangan) sah dalam 1 hari kerja: NIB, Sertifikat Pendaftaran, Akta Perseorangan. Cukup KTP + NPWP + alamat, tanpa notaris.",
-      brand: { "@type": "Brand", name: "Gunara Consultant" },
+        "Pendirian PT Perseorangan (Perseroan Perseorangan) sah dalam 1 hari kerja: NIB, Sertifikat Pendaftaran, Akta Perseorangan. Cukup KTP + NPWP + alamat, tanpa notaris. Bayar QRIS resmi a.n. PusatPerizinan.com.",
+      brand: { "@type": "Brand", name: "PusatPerizinan.com" },
       offers: PRICING_TIERS.map((t) => ({
         "@type": "Offer",
-        name: t.name,
+        name: `${t.name} — ${t.subtitle}`,
+        description: t.tagline,
         price: Number(t.price.replace(/\./g, "")),
         priceCurrency: "IDR",
         availability: "https://schema.org/InStock",
+        url: DOMAIN_MAIN_URL,
       })),
       aggregateRating: {
         "@type": "AggregateRating",

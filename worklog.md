@@ -40,3 +40,22 @@ Stage Summary:
 - Deliverable: landing page PT Perseorangan edisi "Putih Terang Ungu" (Royal Amethyst & Pearl) dengan email gunara@pusatperizinan.com dan jaringan domain pusatperizinan.com + gunara.web.id terintegrasi (footer, navbar, metadata, canonical, JSON-LD).
 - Kunci teknis: nama kelas design system dipertahankan (btn-gold, text-gold-grad, dst.) sehingga 0 perubahan markup massal; palet dimigrasi via script replikabel scripts/migrate-purple-theme.pl.
 - Catatan: bila ingin aksenemasar warna lain cukup edit variabel di globals.css (:root --violet-*) + script pemetaan.
+
+---
+
+Task ID: 3
+Agent: Main agent (Z.ai)
+Task: Revisi domain gunara.web.id → gconsultant.com, integrasi QRIS pembayaran nasional, paket baru Rp3jt (PT + Website + Sistem Internal Perusahaan), dan upgrade SEO full.
+
+Work Log:
+- DOMAIN_ALT diganti gconsultant.com (konstanta + metadata keywords + JSON-LD sameAs otomatis ikut); audit rg src/public bersih tanpa sisa gunara.web.id.
+- Konstanta baru: QRIS_MERCHANT "PusatPerizinan.com", QRIS_NMID "ID1026629416698", QRIS_IMAGE "/qris-pusatperizinan.jpg", OFFICE_ADDRESS (konsisten JSON-LD).
+- QRIS: poster resmi di-copy ke public/qris-pusatperizinan.jpg; payment.tsx di-rewrite jadi 2 kartu (BCA + QRIS) grid md:2, badge BER-NMID RESMI, daftar e-wallet, warning penipuan mencakup QRIS/NMID, blok "Kantor resmi" + appointment di section pembayaran.
+- Paket baru "Paket Digital Total" Rp3.000.000 (dari Rp10.000.000, badge PROMO DARI 10JT → 3JT) disisipkan urutan harga: 750rb → 1,5jt → 3jt → 5jt; CTA Sultan di-renumber PAKET 4; pricing.tsx grid md:2 xl:4 + ukuran kartu/price di-adaptasi; hero "Lihat 4 Paket"; registration-form label "PT + Web + Sistem"; FAQ baru (9 total) soal Sistem Internal.
+- SEO full: keywords diperluas 18 istilah, authors/creator/publisher, alternates languages id-ID, OG + Twitter image /og-image.jpg (1200x630, dibuat dari v11-hero via PIL), robots googleBot max-image-preview large, icons logo.svg, geo meta; JSON-LD ditambah WebSite + Organization diperkaya (legalName, telephone, logo, contactPoint, @id); sitemap.ts + manifest.ts baru; public/robots.txt + Sitemap line.
+- OG image 1200x630 public/og-image.jpg dibuat script PIL crop hero.
+- Verifikasi: preview ready HTTP 200; qris/og/sitemap/manifest semua 200; JSON-LD 4 offers (Rp750rb/1,5jt/3jt/5jt) + FAQPage 9 Q; badge -70% paket baru; CTA wa.me PAKET 3 (sistem internal) & PAKET 4 terenkode; screenshot desktop hero/pricing/payment — semua tematik ungu, QRIS poster tampil, tanpa error console.
+
+Stage Summary:
+- Deliverable: landing page 4 paket (paket baru PT + Website + Sistem Internal Rp3jt) dengan 2 kanal pembayaran resmi (BCA + QRIS NMID ID1026629416698), jaringan domain pusatperizinan.com + gconsultant.com, alamat kantor lengkap tampil di footer & pembayaran, SEO on-page penuh (OG image, sitemap, manifest, JSON-LD Organization+WebSite+Product+FAQ).
+- Catatan: gconsultant.com perlu diarahkan (DNS/redirect 301) ke pusatperizinan.com di registrar bila belum; QRIS statis — selalu verifikasi nominal transfer dari klien.

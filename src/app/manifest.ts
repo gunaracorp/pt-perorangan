@@ -1,0 +1,16 @@
+import type { MetadataRoute } from "next";
+import { DOMAIN_MAIN_URL } from "@/lib/landing-constants";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "PusatPerizinan.com — Pendirian PT Perseorangan 1 Hari",
+    short_name: "PusatPerizinan",
+    description:
+      "Pendirian PT Perseorangan sah 1 hari — mulai Rp750rb. Cukup KTP + NPWP + alamat, tanpa notaris. Payung hukum GConsultant, jalur resmi OSS-RBA & Kemenkumham RI. Bayar QRIS resmi.",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#FBFAFF",
+    theme_color: "#7C3AED",
+    icons: [{ src: "/logo.svg", sizes: "any", type: "image/svg+xml" }],
+  };
+}
