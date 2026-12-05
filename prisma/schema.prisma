@@ -1,8 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// Prisma schema — PusatPerizinan.com Landing Page
+// V12: model Order untuk dashboard admin real-time
 
 generator client {
   provider = "prisma-client-js"
@@ -13,20 +10,22 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
+/// Order lead dari formulir pendaftaran landing page.
+/// Satu baris = satu calon klien yang menekan tombol daftar.
+model Order {
   id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
+  name      String // nama lengkap pendaftar
+  phone     String // nomor WhatsApp pendaftar
+  pkgId     String // id paket (legalitas | legalitas-website | pt-website-sistem | sultan-20x)
+  pkgName   String // nama tampilan paket — diisi server dari PRICING_TIERS
+  pkgPrice  Int // harga paket saat order (rupiah) — diisi server dari PRICING_TIERS
+  biz       String // bidang usaha
+  note      String? // catatan tambahan
+  status    String   @default("BARU") // BARU | DIHUBUNGI | SUDAH_BAYAR | DIPROSES | SELESAI | BATAL
+  source    String   @default("landing") // landing | wa | ads | lainnya
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-}
 
-model Post {
-  id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  @@index([status])
+  @@index([createdAt])
 }

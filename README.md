@@ -78,7 +78,7 @@ Dibangun dengan Next.js 16 + React 19 + Tailwind CSS 4 dalam tema **Royal Amethy
 
 ## ✨ Fitur Lengkap
 
-> 20 komponen landing custom + 48 komponen UI shadcn — semua teranimasi dan saling terhubung menjadi satu funnel penjualan.
+> 20 komponen landing custom + 48 komponen UI shadcn + 1 dashboard admin berpassword — semua teranimasi dan saling terhubung menjadi satu funnel penjualan.
 
 ### 🖥️ Pengalaman Visual & Animasi
 
@@ -106,25 +106,27 @@ Dibangun dengan Next.js 16 + React 19 + Tailwind CSS 4 dalam tema **Royal Amethy
 | 15 | 📌 **Sticky CTA** | Ajakan bertindak yang selalu terlihat saat scroll |
 | 16 | 📱 **Tombol WA Mengambang** | Satu klik langsung ke chat WhatsApp admin |
 | 17 | 🎯 **Footer CTA** | Penutup halaman dengan dorongan konversi terakhir |
+| 18 | 🛡️ **Dashboard Admin Order (V12)** | Halaman `/admin` berpassword — order dari formulir masuk otomatis, statistik live (total, hari ini, revenue, per paket), ubah status 6 tahap, polling tiap 10 detik, tombol chat WA langsung per lead |
+| 19 | 🧾 **API Order + Auth (V12)** | `POST /api/orders` publik dengan validasi ketat + `GET/PATCH/DELETE` terproteksi cookie HMAC — harga paket selalu dihitung server dari sumber kebenaran tunggal |
 
 ### 🛡️ Legal & Pembayaran
 
 | # | Fitur | Deskripsi |
 |:-:|---|---|
-| 18 | 🧾 **Section QRIS Resmi** | Gambar QR merchant + NMID tercantum — bisa diverifikasi di aplikasi apa pun |
-| 19 | 🚫 **Kebijakan Tanpa Rekening Pribadi** | Ditulis tegas di FAQ: penipuan yang memakai rekening pribadi harus dilaporkan |
-| 20 | 📋 **5 Langkah Proses** | Bayar QRIS → Akta disusun → Daftar OSS-RBA → NIB terbit 1×24 jam → Serah terima + panduan |
+| 20 | 🧾 **Section QRIS Resmi** | Gambar QR merchant + NMID tercantum — bisa diverifikasi di aplikasi apa pun |
+| 21 | 🚫 **Kebijakan Tanpa Rekening Pribadi** | Ditulis tegas di FAQ: penipuan yang memakai rekening pribadi harus dilaporkan |
+| 22 | 📋 **5 Langkah Proses** | Bayar QRIS → Akta disusun → Daftar OSS-RBA → NIB terbit 1×24 jam → Serah terima + panduan |
 
 ### 🔎 SEO & Performa
 
 | # | Fitur | Deskripsi |
 |:-:|---|---|
-| 21 | 🏷️ **Metadata Lengkap** | Title & description teroptimasi keyword "pendirian PT Perseorangan" |
-| 22 | 🖼️ **Open Graph + Twitter Card** | og-image custom — tampil premium saat link dibagikan di WA/IG/FB |
-| 23 | 🧬 **JSON-LD Structured Data** | Schema.org untuk rich result Google |
-| 24 | 🗺️ **Sitemap Otomatis** | `sitemap.ts` dinamis untuk search console |
-| 25 | 🤖 **robots.txt** | Aturan crawling jelas untuk mesin pencari |
-| 26 | 📲 **PWA Manifest** | `manifest.ts` — dapat dipasang seperti aplikasi |
+| 23 | 🏷️ **Metadata Lengkap** | Title & description teroptimasi keyword "pendirian PT Perseorangan" |
+| 24 | 🖼️ **Open Graph + Twitter Card** | og-image custom — tampil premium saat link dibagikan di WA/IG/FB |
+| 25 | 🧬 **JSON-LD Structured Data** | Schema.org untuk rich result Google |
+| 26 | 🗺️ **Sitemap Otomatis** | `sitemap.ts` dinamis untuk search console |
+| 27 | 🤖 **robots.txt** | Aturan crawling jelas untuk mesin pencari |
+| 28 | 📲 **PWA Manifest** | `manifest.ts` — dapat dipasang seperti aplikasi |
 
 <details>
 <summary><b>📡 Detail Teknis — Live Feed 50 Data (fitur unggulan V11)</b></summary>
@@ -248,6 +250,10 @@ pt-perorangan/
 │   ├── 📂 app/
 │   │   ├── 📄 layout.tsx      # Metadata + OG + JSON-LD + font
 │   │   ├── 📄 page.tsx        # Komposisi 20 section landing
+│   │   ├── 📂 admin/          # 🛡️ V12: dashboard admin order
+│   │   │                      #   (login gate + polling 10 detik)
+│   │   ├── 📂 api/orders/     # V12: POST publik + GET/PATCH/DELETE auth
+│   │   ├── 📂 api/admin/      # V12: login/logout cookie HMAC
 │   │   ├── 📄 sitemap.ts      # Sitemap SEO otomatis
 │   │   ├── 📄 manifest.ts     # Manifest PWA
 │   │   └── 🎨 globals.css     # Tema Royal Amethyst & Pearl
@@ -259,6 +265,8 @@ pt-perorangan/
 │   └── 📂 lib/
 │       ├── 📄 landing-constants.ts  # ⭐ Sumber kebenaran: brand, harga,
 │       │                            #   LIVE_FEED 50 data, FAQ, QRIS
+│       ├── 📄 order-status.ts # V12: 6 status order + format rupiah + time-ago
+│       ├── 📄 admin-auth.ts   # V12: verifikasi password & cookie (timing-safe)
 │       ├── 📄 db.ts           # Prisma client singleton
 │       └── 📄 utils.ts        # cn() helper
 ├── 📂 prisma/schema.prisma    # Skema database
@@ -339,6 +347,7 @@ Buka **http://localhost:3000** — halaman live dalam < 2 detik. 🎉
 
 ```env
 DATABASE_URL=file:/absolut/path/ke/db/custom.db
+ADMIN_PASSWORD=password-admin-anda   # untuk login /admin
 ```
 
 ---
@@ -356,6 +365,9 @@ Seluruh konten bisnis terpusat di **satu file**: [`src/lib/landing-constants.ts`
 | Alamat kantor | `OFFICE_ADDRESS`, `JAKARTA_ADDRESS` |
 | Data live feed | `LIVE_FEED` (50 entri) |
 | Ritme popup feed | `FEED_EVERY_MS` di `src/components/landing/live-feed.tsx` |
+| Password dashboard admin | `ADMIN_PASSWORD` di `.env` → login di `/admin` |
+| Status & alur kerja order | `ORDER_STATUSES`, `STATUS_META` di `src/lib/order-status.ts` |
+| Ritme refresh dashboard | `POLL_MS` di `src/app/admin/page.tsx` |
 
 ---
 
@@ -415,7 +427,7 @@ Ya. Beroperasi di bawah payung hukum **GConsultant** — terdaftar Kemenkumham R
 - [x] **V11** — Branding penuh PusatPerizinan.com + payung hukum GConsultant
 - [x] **V11.1** — Live feed 50 data, paket acak, ritme 2 menit, fix bug rotasi index
 - [x] **V11.2** — README GOD TIER: 8 aset SVG animasi + pratinjau nyata + perbandingan 3 jalur
-- [ ] **V12** — Dashboard admin order real-time (Prisma Order model)
+- [x] **V12** — Dashboard admin order real-time (Prisma Order model, API + auth, polling 10 detik)
 - [ ] **V12** — Integrasi notifikasi WhatsApp otomatis saat checkout
 - [ ] **V13** — Multi-bahasa (ID/EN) via next-intl
 - [ ] **V13** — A/B testing headline untuk optimasi iklan Meta
@@ -426,6 +438,7 @@ Ya. Beroperasi di bawah payung hukum **GConsultant** — terdaftar Kemenkumham R
 
 | Versi | Perubahan |
 |---|---|
+| **0.4.0 / V12** | 🛡️ **Dashboard admin order real-time** — model `Order` di Prisma (SQLite), formulir pendaftaran kini menyimpan lead ke database sebelum redirect WhatsApp, halaman `/admin` berpassword cookie HMAC dengan kartu statistik live (total, hari ini, revenue, per paket), 6 status alur kerja, pencarian & filter, polling tiap 10 detik, tombol chat WA + hapus per order · API `POST /api/orders` publik tervalidasi + `GET/PATCH/DELETE` terproteksi · harga paket dihitung server dari `PRICING_TIERS` |
 | **0.3.0 / V11.2** | 🎬 README GOD TIER — 5 aset SVG animasi baru (stats bar, funnel 5 tahap, terminal, kartu harga, CTA footer) · 📸 pratinjau screenshot live feed sungguhan · ⚖️ tabel perbandingan 3 jalur usaha · 🔐 section keamanan & FAQ interaktif · ⭐ badge sosial + star history |
 | **0.2.1 / V11.1** | ✨ Live feed diperluas ke 50 data dengan paket acak terbobot & ritme 2 menit · 🐛 **fix**: bug rotasi popup (index tidak pernah diperbarui sejak V10) · 🎬 README animasi lengkap |
 | **V11** | 🛡️ Branding seluruh halaman atas nama PusatPerizinan.com · payung hukum GConsultant · QRIS merchant nasional · penghapusan total rekening pribadi · alamat kantor lengkap · full SEO |

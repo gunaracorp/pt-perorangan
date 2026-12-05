@@ -28,7 +28,7 @@ export function RegistrationForm() {
   const selectedTier =
     PRICING_TIERS.find((t) => t.id === pkgId) ?? PRICING_TIERS[1];
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
       setError("Mohon isi nama lengkap Anda.");
@@ -39,6 +39,25 @@ export function RegistrationForm() {
       return;
     }
     setError("");
+
+    // V12 — simpan lead ke dashboard admin (fire-and-forget: tidak pernah
+    // menahan atau membatalkan redirect WhatsApp, gagal koneksi diabaikan).
+    try {
+      await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          pkgId,
+          biz,
+          note: note.trim(),
+          source: "landing",
+        }),
+      });
+    } catch {
+      /* offline / timeout → tetap lanjut ke WhatsApp */
+    }
 
     const msg = [
       "Halo PusatPerizinan.com! Saya mendaftar via Landing Page PT Perseorangan:",
