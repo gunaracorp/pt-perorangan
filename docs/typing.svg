@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="110" viewBox="0 0 720 110" role="img" aria-label="Tagline berputar PusatPerizinan.com">
+  <style>
+    .line { font-family: Consolas, Menlo, monospace; font-size: 25px; font-weight: 600; }
+    .t1 { opacity: 1; animation: k1 16s linear infinite; }
+    .t2, .t3, .t4 { opacity: 0; }
+    .t2 { animation: k2 16s linear infinite; }
+    .t3 { animation: k3 16s linear infinite; }
+    .t4 { animation: k4 16s linear infinite; }
+    @keyframes k1 { 0% {opacity:0} 2% {opacity:1} 21% {opacity:1} 25% {opacity:0} 100% {opacity:0} }
+    @keyframes k2 { 0%, 25% {opacity:0} 27% {opacity:1} 46% {opacity:1} 50%, 100% {opacity:0} }
+    @keyframes k3 { 0%, 50% {opacity:0} 52% {opacity:1} 71% {opacity:1} 75%, 100% {opacity:0} }
+    @keyframes k4 { 0%, 75% {opacity:0} 77% {opacity:1} 95% {opacity:1} 99%, 100% {opacity:0} }
+    .bar { animation: kb 3s ease-in-out infinite; }
+    @keyframes kb { 0%, 100% { transform: translateX(0); opacity: 1 } 50% { transform: translateX(60px); opacity: 0.4 } }
+  </style>
+  <text x="360" y="62" text-anchor="middle" class="line t1" fill="#E9D5FF">Pendirian PT Perseorangan resmi via OSS-RBA</text>
+  <text x="360" y="62" text-anchor="middle" class="line t2" fill="#F5D67B">NIB terbit 1x24 jam &#8212; tanpa akta notaris</text>
+  <text x="360" y="62" text-anchor="middle" class="line t3" fill="#E9D5FF">Website + Sistem Internal Perusahaan</text>
+  <text x="360" y="62" text-anchor="middle" class="line t4" fill="#F5D67B">QRIS nasional &#8212; tanpa rekening pribadi</text>
+  <rect x="330" y="86" width="60" height="3" rx="1.5" fill="#D4AF37" class="bar"/>
+</svg>

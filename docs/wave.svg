@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="90" viewBox="0 0 1440 90" role="img" aria-label="Gelombang animasi">
+  <g fill="#7C3AED" opacity="0.28">
+    <path d="M0,46 C120,20 240,72 360,46 C480,20 600,72 720,46 C840,20 960,72 1080,46 C1200,20 1320,72 1440,46 C1560,20 1680,72 1800,46 C1920,20 2040,72 2160,46 L2160,90 L0,90 Z">
+      <animateTransform attributeName="transform" type="translate" values="0 0; -720 0" dur="9s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g fill="#A78BFA" opacity="0.18">
+    <path d="M0,56 C120,82 240,30 360,56 C480,82 600,30 720,56 C840,82 960,30 1080,56 C1200,82 1320,30 1440,56 C1560,82 1680,30 1800,56 C1920,82 2040,30 2160,56 L2160,90 L0,90 Z">
+      <animateTransform attributeName="transform" type="translate" values="-720 0; 0 0" dur="12s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>
