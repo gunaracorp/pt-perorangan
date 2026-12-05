@@ -5,10 +5,18 @@ import { BadgeCheck } from "lucide-react";
 import { LIVE_FEED } from "@/lib/landing-constants";
 
 /**
- * V10 — Live activity feed: rotating social-proof popups,
+ * V11 — Live activity feed: rotating social-proof popups,
  * "X baru mendaftar Paket Y — N mnt lalu".
- * Auto-appears every 9s, hides after 5.5s, starts after 7s.
+ * 50 data (1 checkout asli + 49 dummy), paket acak, rata-rata 1 checkout baru tiap 2 menit.
+ * Popup tampil 6 detik, lalu popup berikutnya muncul per 2 menit sekali (FEED_EVERY_MS).
  */
+
+/** Interval popup baru — 2 menit (120.000 ms). Turunkan nilai ini bila ingin lebih sering. */
+const FEED_EVERY_MS = 120000;
+const FEED_VISIBLE_MS = 6000;
+const FEED_LEAVE_MS = 6500;
+const FEED_FIRST_MS = 6000;
+
 export function LiveFeed() {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -24,14 +32,15 @@ export function LiveFeed() {
     };
 
     const cycle = (i: number) => {
+      setIndex(i); // FIX V11: sebelumnya index tidak pernah di-update — popup selalu menampilkan data pertama
       setVisible(true);
       setLeaving(false);
-      push(() => setLeaving(true), 5000);
-      push(() => setVisible(false), 5500);
-      push(() => cycle((i + 1) % LIVE_FEED.length), 9000);
+      push(() => setLeaving(true), FEED_VISIBLE_MS);
+      push(() => setVisible(false), FEED_LEAVE_MS);
+      push(() => cycle((i + 1) % LIVE_FEED.length), FEED_EVERY_MS);
     };
 
-    const first = window.setTimeout(() => cycle(0), 7000);
+    const first = window.setTimeout(() => cycle(0), FEED_FIRST_MS);
     timers.current.push(first);
 
     return () => {
