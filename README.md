@@ -4,6 +4,8 @@
 
 # 🏛️ PT PERORANGAN — Landing Page Premium PusatPerizinan.com
 
+> *Bayar QRIS pagi hari — besok pagi, PT Anda sah.*
+
 <img src="docs/typing.svg" width="640" alt="Pendirian PT Perseorangan resmi via OSS-RBA — NIB terbit 1x24 jam — Website + Sistem Internal Perusahaan — QRIS nasional"/>
 
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.1.1-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
@@ -18,11 +20,41 @@
 [![PWA Ready](https://img.shields.io/badge/PWA-Ready-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](https://developer.mozilla.org/docs/Web/Progressive_web_apps)
 [![SEO Full](https://img.shields.io/badge/SEO-Metadata%20%2B%20OG%20%2B%20JSON--LD%20%2B%20Sitemap-D4AF37?style=flat-square&logo=google&logoColor=black)](#-seo--performa)
 
+[![GitHub stars](https://img.shields.io/github/stars/gunaracorp/pt-perorangan?style=social)](https://github.com/gunaracorp/pt-perorangan/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/gunaracorp/pt-perorangan?style=social)](https://github.com/gunaracorp/pt-perorangan/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/gunaracorp/pt-perorangan?style=social)](https://github.com/gunaracorp/pt-perorangan/issues)
+![Repo views](https://komarev.com/ghpvc/?username=gunaracorp&repo=pt-perorangan&color=a855f7&style=flat-square&label=+views)
+
 **[🌐 pusatperizinan.com](https://pusatperizinan.com) · [🛡️ Payung Hukum — gconsultant.web.id](https://gconsultant.web.id) · [💬 Konsultasi WhatsApp](https://wa.me/6281316516524)**
 
 <img src="docs/wave.svg" width="100%" alt=""/>
 
 </div>
+
+---
+
+## 🧭 Navigasi README
+
+| | | | |
+|:--|:--|:--|:--|
+| [🎬 Pratinjau Nyata](#-pratinjau-nyata) | [📖 Tentang Proyek](#-tentang-proyek) | [✨ 26+ Fitur](#-fitur-lengkap) | [💰 Paket & Harga](#-paket--harga) |
+| [⚖️ Perbandingan 3 Jalur](#-kenapa-pt-perseorangan) | [🎯 Funnel Penjualan](#-funnel-penjualan) | [🧱 Teknologi](#-teknologi) | [📁 Struktur Proyek](#-struktur-proyek) |
+| [🚀 Mulai Cepat](#-mulai-cepat) | [⚙️ Kustomisasi 1 File](#-kustomisasi-cepat) | [🔐 Keamanan](#-keamanan--kepercayaan) | [❓ FAQ](#-faq) |
+| [🗺️ Roadmap](#-roadmap) | [📜 Changelog](#-changelog) | [☁️ Deploy](#-deploy) | [⭐ Star History](#-star-history) |
+
+---
+
+## 🎬 Pratinjau Nyata
+
+Bukan mockup — ini **popup live feed sungguhan** yang tampil di landing page: sosial proof berjalan otomatis dengan 50 data (checkout asli + dummy), ritme 2 menit, paket acak terbobot.
+
+<div align="center">
+<img src="docs/screenshots/live-feed-popup.png" width="420" alt="Screenshot nyata popup live feed di landing page PusatPerizinan.com"/>
+</div>
+
+> 📸 Screenshot diambil langsung dari halaman yang berjalan (`bun run dev`) saat popup entri muncul di kiri bawah layar.
+
+<img src="docs/stats-bar.svg" width="100%" alt="500+ jenis perizinan, 38 provinsi, 15+ tahun pengalaman, 98% tingkat keberhasilan, NIB terbit 1x24 jam"/>
 
 ---
 
@@ -35,11 +67,12 @@ Dibangun dengan Next.js 16 + React 19 + Tailwind CSS 4 dalam tema **Royal Amethy
 | | |
 |---|---|
 | 🏷️ **Brand Utama** | PusatPerizinan.com |
-| 🛡️ **Payung Hukum** | GConsultant — AHU-038293.AH.01.30.Tahun 2024 (Kemenkumham RI) |
+| 🛡️ **Payung Hukum** | GConsultant — AHU-038293.AH.01.30.Tahun 2024 (Kemenkumham RI) · ISO 9001:2015 |
 | 🏢 **Kantor Pusat** | Andalusia Garden Cluster Granada No.11, Jl. Abdi Negara II, Kota Tasikmalaya, Jawa Barat 46115 |
 | 🏙️ **Kantor Perwakilan** | Indonesia Stock Exchange Tower 1 Level 3, Unit 304, Jl. Jend. Sudirman Kav 52-53, Jakarta Selatan 12190 |
 | 💳 **Pembayaran** | QRIS nasional a.n. merchant **PUSATPERIZINAN.COM** — NMID `ID1026629416698` — **tanpa rekening pribadi** |
 | 💬 **Kontak** | WhatsApp [:+62 813-1651-6524](https://wa.me/6281316516524) · halo@pusatperizinan.com |
+| 🧩 **Skala Kode** | 20 komponen landing custom · 48 komponen shadcn/ui · 895 paket lockfile |
 
 ---
 
@@ -66,7 +99,7 @@ Dibangun dengan Next.js 16 + React 19 + Tailwind CSS 4 dalam tema **Royal Amethy
 | 8 | 📡 **Live Feed 50 Data (V11)** | Popup "baru mendaftar" dengan 50 data (checkout asli + dummy) — nama unik, 30+ kota, paket acak terbobot, muncul **per 2 menit sekali** |
 | 9 | 💰 **Pricing 4 Paket** | Dengan harga coret, badge promo, dan tiap tombol terhubung pesan WhatsApp yang sudah terisi otomatis |
 | 10 | 🧮 **Kalkulator ROI Interaktif** | Simulasi potensi omzet pengunjung langsung di halaman |
-| 11 | ⚖️ **Tabel Perbandingan** | PT Perseorangan vs PT lewat notaris — biaya, waktu, syarat |
+| 11 | ⚖️ **Tabel Perbandingan** | PT Perseorangan vs PT lewat notaris vs tanpa badan hukum — biaya, waktu, risiko |
 | 12 | ⭐ **Testimoni Klien** | 6 testimoni lengkap dengan paket yang diambil |
 | 13 | ❓ **FAQ 10 Pertanyaan** | Menjawab semua keberatan: legalitas, kecepatan, keamanan data, cara bayar |
 | 14 | 📝 **Formulir Pendaftaran** | Checkout 3 dokumen: KTP, NPWP, alamat usaha |
@@ -111,6 +144,10 @@ Mesin sosial proof dengan data deterministik & anti-bug:
 
 ## 💰 Paket & Harga
 
+<div align="center">
+<img src="docs/pricing-strip.svg" width="100%" alt="Empat paket: Legalitas Rp750rb, Legalitas plus Website Rp1,5jt paling laris, PT Web dan Sistem Internal Rp3jt, Sultan 20X Rp5jt"/>
+</div>
+
 | Paket | Isi Utama | Harga Promo | Harga Normal | Badge |
 |---|---|---|---|---|
 | 📄 **Paket Legalitas** | NIB + Sertifikat + Akta Perseorangan + akun OSS | **Rp750.000** | ~~Rp2.000.000~~ | — |
@@ -118,24 +155,44 @@ Mesin sosial proof dengan data deterministik & anti-bug:
 | 🏗️ **PT Website & Sistem Internal** | Semua isi Paket 2 + dashboard karyawan, absensi, cuti, arsip, invoice otomatis | **Rp3.000.000** | ~~Rp10.000.000~~ | ⚡ PROMO |
 | 👑 **Paket Sultan 20X** | Semua isi Paket 2 + branding + tools omzet 20X + garansi omzet | **Rp5.000.000** | ~~Rp13.500.000~~ | 🛡️ GARANSI OMZET |
 
+> 💡 Semua harga sudah termasuk **garansi proses ulang bila ditolak**. Pembayaran hanya via QRIS nasional — tidak pernah ada rekening pribadi.
+
 ---
 
-## 🧱 Teknologi
+## ⚖️ Kenapa PT Perseorangan?
 
-| Lapisan | Teknologi |
+Tiga jalur usaha, satu perbandingan jujur — data yang sama persis dengan tabel interaktif di landing page:
+
+| | 🚫 **Tanpa Badan Hukum** | ✅ **PT Perseorangan** | 🏛️ **PT Biasa (Notaris)** |
+|---|---|---|---|
+| **Biaya** | Rp0 | **Mulai Rp750rb** | Rp2.500.000+ |
+| **Waktu** | Tidak ada proses | **1 hari kerja** | 5–10 hari kerja |
+| **Pakai nama "PT"** | ❌ | ✅ | ✅ |
+| **Aset pribadi terlindungi** | ❌ menyatu dengan risiko | ✅ tanggung jawab terbatas | ✅ tanggung jawab terbatas |
+| **Ikut tender & pengadaan** | ❌ | ✅ | ✅ |
+| **Rekening korporat** | ❌ ditolak bank | ✅ | ✅ |
+| **Akta notaris** | — | ✅ **tidak perlu** (OSS-RBA) | ❌ wajib, jutaan rupiah |
+| **Syarat** | — | KTP + NPWP + alamat | Akta notaris + berkas lengkap |
+| **Cocok untuk** | Jualan kecil informal | **Usaha satu pemilik mikro–menengah** | Perusahaan multi-pemilik/investor |
+
+### 🏆 Enam Alasan Klien Memilih Kami
+
+| Keunggulan | Makna nyata untuk Anda |
 |---|---|
-| Framework | Next.js 16.1.1 (App Router, Turbopack) |
-| UI Library | React 19 · shadcn/ui (48 komponen) · Radix UI · Lucide Icons |
-| Styling | Tailwind CSS 4 · `tailwindcss-animate` · tema Royal Amethyst custom |
-| Animasi | Framer Motion 12 · animasi CSS/SMIL custom |
-| Form & Validasi | React Hook Form 7 · Zod 4 |
-| Database | Prisma 6 + SQLite (siap migrasi ke PostgreSQL) |
-| Bahasa | TypeScript 5 (strict) |
-| Runtime & Tooling | Bun 1.3 · ESLint 9 |
+| 🚀 **1 Hari Kerja — Langsung Jadi** | Bayar QRIS pagi, kirim dokumen siangnya — besoknya NIB & sertifikat sah di WhatsApp Anda |
+| 🛡️ **Aset Pribadi Terlindungi** | Hutang & risiko usaha tidak menyentuh tabungan, rumah, dan kendaraan pribadi |
+| 🏷️ **Nama Depannya "PT"** | Kredibilitas lompat kelas — klien korporat, bank, dan mitra besar jauh lebih percaya |
+| 💸 **Tanpa Notaris — Mulai Rp750rb** | Akta digantikan jalur resmi OSS-RBA — hemat biaya notaris jutaan rupiah |
+| 🔍 **Diperiksa Dua Kali** | Setiap berkas melewati dual-review sebelum masuk sistem — rahasia tingkat keberhasilan 98% |
+| 🎫 **1 NIK = 1 PT** | Slot eksklusif: satu KTP hanya berhak satu PT Perseorangan — amankan slot Anda sebelum terpakai |
 
 ---
 
-## 🏗️ Arsitektur Funnel
+## 🎯 Funnel Penjualan
+
+<div align="center">
+<img src="docs/funnel.svg" width="100%" alt="Funnel 5 tahap: Iklan Meta, Landing Page, WhatsApp, QRIS Nasional, NIB terbit 1x24 jam"/>
+</div>
 
 ```mermaid
 flowchart LR
@@ -168,6 +225,21 @@ flowchart TB
 
 ---
 
+## 🧱 Teknologi
+
+| Lapisan | Teknologi |
+|---|---|
+| Framework | Next.js 16.1.1 (App Router, Turbopack) |
+| UI Library | React 19 · shadcn/ui (48 komponen) · Radix UI · Lucide Icons |
+| Styling | Tailwind CSS 4 · `tailwindcss-animate` · tema Royal Amethyst custom |
+| Animasi | Framer Motion 12 · animasi CSS/SMIL custom |
+| Form & Validasi | React Hook Form 7 · Zod 4 |
+| Database | Prisma 6 + SQLite (siap migrasi ke PostgreSQL) |
+| Bahasa | TypeScript 5 (strict) |
+| Runtime & Tooling | Bun 1.3 · ESLint 9 |
+
+---
+
 ## 📁 Struktur Proyek
 
 ```text
@@ -191,13 +263,36 @@ pt-perorangan/
 │       └── 📄 utils.ts        # cn() helper
 ├── 📂 prisma/schema.prisma    # Skema database
 ├── 📂 public/                 # og-image, logo, QRIS, robots.txt
-├── 📂 docs/                   # 🎬 Aset animasi README (SVG SMIL)
+├── 📂 docs/                   # 🎬 Aset animasi README (8 SVG) +
+│   │                          #   📸 screenshots/live-feed-popup.png
 └── 📂 db/custom.db            # Database SQLite
 ```
+
+<details>
+<summary><b>🎬 Daftar aset animasi README (folder docs/)</b></summary>
+
+| Aset | Animasi | Fungsi |
+|---|---|---|
+| `banner.svg` | Gradien hidup, kilau menyapu, 11 partikel, badge berdenyut | Hero pembuka |
+| `typing.svg` | 4 tagline berotasi (CSS keyframes 16s) | Tagline berjalan |
+| `wave.svg` | Gelombang amethyst dua lapis berlawanan arah | Pembatas section |
+| `stats-bar.svg` | Angka muncul berurutan + beacon berkedip | Statistik bisnis |
+| `funnel.svg` | 5 tahap muncul + titik emas berjalan di panah | Diagram funnel |
+| `terminal.svg` | Baris perintah muncul bertahap + kursor berkedip | Demo instalasi |
+| `pricing-strip.svg` | 4 kartu harga muncul, kartu laris berdenyut emas | Visual harga |
+| `cta-footer.svg` | Kilau menyapu + tombol bercahaya | Ajakan akhir |
+
+Semua animasi memakai **CSS keyframes** (bukan SMIL) agar tampil konsisten di GitHub, dengan palet Royal Amethyst & Pearl yang sama dengan landing page.
+
+</details>
 
 ---
 
 ## 🚀 Mulai Cepat
+
+<div align="center">
+<img src="docs/terminal.svg" width="640" alt="Terminal: git clone, bun install 895 paket, bun run dev, Next.js siap dalam 487 milidetik"/>
+</div>
 
 ### Prasyarat
 
@@ -213,7 +308,7 @@ pt-perorangan/
 git clone https://github.com/gunaracorp/pt-perorangan.git
 cd pt-perorangan
 
-# 2. Instal 827+ dependensi
+# 2. Instal 895 paket (lockfile bawaan)
 bun install
 
 # 3. Siapkan environment
@@ -264,11 +359,62 @@ Seluruh konten bisnis terpusat di **satu file**: [`src/lib/landing-constants.ts`
 
 ---
 
+## 🔐 Keamanan & Kepercayaan
+
+Prinsip yang diterapkan proyek ini — di halaman maupun di repo:
+
+| Prinsip | Implementasi |
+|---|---|
+| 🧾 **Satu kanal bayar** | QRIS nasional a.n. **PUSATPERIZINAN.COM** (NMID `ID1026629416698`) — merchant resmi, NMID bisa diverifikasi di aplikasi pembayaran mana pun |
+| 🚫 **Nol rekening pribadi** | Dihapus total dari sistem & tertulis tegas di FAQ — ada pihak yang meminta transfer pribadi = penipuan, laporkan |
+| 🛡️ **Payung hukum resmi** | Seluruh penjualan atas nama GConsultant — AHU-038293.AH.01.30.Tahun 2024 (Kemenkumham RI), sistem mutu ISO 9001:2015 |
+| 🗂️ **Data klien aman** | Arsip digital berakses terbatas pada tim penanganan, dihancurkan atas permintaan klien setelah selesai |
+| 🧯 **Repo higienis** | File `.env` tidak pernah di-commit (pernah lolos → langsung dihapus di commit `ca0efd4`); token & secret tidak pernah tersimpan di kode |
+
+---
+
+## ❓ FAQ
+
+Lima pertanyaan paling sering — versi lengkap 10 pertanyaan ada di landing page.
+
+<details open>
+<summary><b>1. Apa itu PT Perseorangan (Perseroan Perseorangan)?</b></summary>
+
+PT resmi dengan satu pemegang saham yang sekaligus direksi — diakui UU Cipta Kerja. NIB berfungsi sekaligus sebagai akta pendirian dan SK pengesahan badan hukum. Anda dapat status PT penuh — tanggung jawab terbatas, aset pribadi terpisah — tanpa akta notaris, tanpa mitra, tanpa modal ratusan juta.
+</details>
+
+<details>
+<summary><b>2. Benarkah bisa jadi dalam 1 hari?</b></summary>
+
+Benar. Tanpa akta notaris, seluruh proses berjalan di sistem OSS-RBA. Begitu bayar via QRIS + 3 dokumen diterima (KTP, NPWP, alamat usaha), tim menyusun akta perseorangan dan mendaftarkan hari itu juga — NIB & Sertifikat Pendaftaran terbit dalam 1×24 jam. Tingkat keberhasilan 98% selama 15+ tahun.
+</details>
+
+<details>
+<summary><b>3. Syaratnya apa saja?</b></summary>
+
+Hanya 3: **KTP, NPWP, dan alamat usaha** (boleh alamat rumah sendiri). Catatan: satu NIK hanya boleh punya SATU PT Perseorangan, modal usaha maksimal Rp5 miliar. Belum punya NPWP? Kami pandu pembuatan gratis lewat Coretax.
+</details>
+
+<details>
+<summary><b>4. Bagaimana cara pembayarannya?</b></summary>
+
+HANYA via QRIS resmi a.n. merchant **PUSATPERIZINAN.COM** — NMID ID1026629416698. Scan dengan GoPay, OVO, DANA, ShopeePay, LinkAja, atau m-banking apa pun. Kami **tidak pernah** memakai rekening pribadi — jika ada yang meminta transfer ke rekening individu atas nama kami, itu penipuan.
+</details>
+
+<details>
+<summary><b>5. Apakah PusatPerizinan.com legal?</b></summary>
+
+Ya. Beroperasi di bawah payung hukum **GConsultant** — terdaftar Kemenkumham RI (AHU-038293.AH.01.30.Tahun 2024), tersertifikasi ISO 9001:2015, kantor pusat di Tasikmalaya + perwakilan di Jakarta Selatan. Seluruh proses lewat jalur resmi pemerintah.
+</details>
+
+---
+
 ## 🗺️ Roadmap
 
 - [x] **V10** — Redesign Royal Amethyst, partikel, preloader, kalkulator ROI, QRIS resmi
 - [x] **V11** — Branding penuh PusatPerizinan.com + payung hukum GConsultant
 - [x] **V11.1** — Live feed 50 data, paket acak, ritme 2 menit, fix bug rotasi index
+- [x] **V11.2** — README GOD TIER: 8 aset SVG animasi + pratinjau nyata + perbandingan 3 jalur
 - [ ] **V12** — Dashboard admin order real-time (Prisma Order model)
 - [ ] **V12** — Integrasi notifikasi WhatsApp otomatis saat checkout
 - [ ] **V13** — Multi-bahasa (ID/EN) via next-intl
@@ -280,6 +426,7 @@ Seluruh konten bisnis terpusat di **satu file**: [`src/lib/landing-constants.ts`
 
 | Versi | Perubahan |
 |---|---|
+| **0.3.0 / V11.2** | 🎬 README GOD TIER — 5 aset SVG animasi baru (stats bar, funnel 5 tahap, terminal, kartu harga, CTA footer) · 📸 pratinjau screenshot live feed sungguhan · ⚖️ tabel perbandingan 3 jalur usaha · 🔐 section keamanan & FAQ interaktif · ⭐ badge sosial + star history |
 | **0.2.1 / V11.1** | ✨ Live feed diperluas ke 50 data dengan paket acak terbobot & ritme 2 menit · 🐛 **fix**: bug rotasi popup (index tidak pernah diperbarui sejak V10) · 🎬 README animasi lengkap |
 | **V11** | 🛡️ Branding seluruh halaman atas nama PusatPerizinan.com · payung hukum GConsultant · QRIS merchant nasional · penghapusan total rekening pribadi · alamat kantor lengkap · full SEO |
 | **V10** | 🎨 Tema Royal Amethyst & Pearl · 20 komponen landing · kalkulator ROI · sosial proof |
@@ -310,18 +457,27 @@ bun run start          # server produksi (bun .next/standalone/server.js)
 2. Commit (`git commit -m "feat: tambah fitur keren"`)
 3. Push (`git push origin fitur/keren`) → buat Pull Request
 
+## 📜 Lisensi
+
+Proyek ini milik **PusatPerizinan.com / GConsultant** — diperbolehkan dilihat & dipelajari; penggunaan komersial atas nama brand lain memerlukan izin tertulis.
+
 ---
 
 <div align="center">
 
-<img src="docs/wave.svg" width="100%" alt=""/>
-
-### 💬 Siap jadi PT dalam 1 hari?
+<img src="docs/cta-footer.svg" width="100%" alt="Siap jadi PT dalam 1 hari? Chat WhatsApp 62 813-1651-6524"/>
 
 **[🌐 pusatperizinan.com](https://pusatperizinan.com)** · **[💬 WhatsApp +62 813-1651-6524](https://wa.me/6281316516524)** · **[✉️ halo@pusatperizinan.com](mailto:halo@pusatperizinan.com)**
 
-<sub>PusatPerizinan.com — di bawah payung hukum GConsultant · AHU-038293.AH.01.30.Tahun 2024 · ISO 9001:2015<br/>Pembayaran HANYA via QRIS nasional a.n. PUSATPERIZINAN.COM — kami tidak pernah memakai rekening pribadi.</sub>
+### ⭐ Star History
 
-⭐ **Projek ini berguna? Berikan bintang!** ⭐
+[![Star History Chart](https://api.star-history.com/svg?repos=gunaracorp/pt-perorangan&type=Date)](https://star-history.com/#gunaracorp/pt-perorangan&Date)
+
+<sub>Berikan ⭐ kalau README atau kodenya membantu Anda — itu gratis, tapi berarti banyak.</sub>
+
+<img src="docs/wave.svg" width="100%" alt=""/>
+
+<sub><b>PusatPerizinan.com</b> — di bawah payung hukum GConsultant · AHU-038293.AH.01.30.Tahun 2024 · ISO 9001:2015<br/>
+Pembayaran HANYA via QRIS nasional a.n. PUSATPERIZINAN.COM — kami tidak pernah memakai rekening pribadi.</sub>
 
 </div>
