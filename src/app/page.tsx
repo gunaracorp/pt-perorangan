@@ -16,7 +16,7 @@ import { FinalCta, Footer } from "@/components/landing/footer-cta";
 import { FloatingWhatsApp, CursorGlow } from "@/components/landing/floating";
 import { LiveFeed } from "@/components/landing/live-feed";
 import { StickyCta } from "@/components/landing/sticky-cta";
-import { FAQS, PRICING_TIERS, EMAIL, DOMAIN_MAIN_URL, DOMAIN_ALT_URL, WA_NUMBER, QRIS_NMID, OFFICE_ADDRESS, JAKARTA_ADDRESS } from "@/lib/landing-constants";
+import { FAQS, PRICING_TIERS, EMAIL, DOMAIN_LIVE_URL, DOMAIN_MAIN_URL, DOMAIN_ALT_URL, WA_NUMBER, QRIS_NMID, OFFICE_ADDRESS, JAKARTA_ADDRESS } from "@/lib/landing-constants";
 
 /* Structured data: Organization + WebSite + Product offers + FAQ */
 const jsonLd = {
@@ -24,16 +24,17 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${DOMAIN_MAIN_URL}/#organization`,
+      "@id": `${DOMAIN_LIVE_URL}/#organization`,
       name: "PusatPerizinan.com",
       legalName: "GConsultant — Payung Hukum PusatPerizinan.com",
-      url: DOMAIN_MAIN_URL,
+      url: DOMAIN_LIVE_URL,
       email: EMAIL,
       telephone: `+${WA_NUMBER}`,
       description:
         "PusatPerizinan.com — jasa pendirian PT Perseorangan, perizinan usaha, website company profile, dan sistem internal perusahaan. Di bawah payung hukum GConsultant (terdaftar Kemenkumham RI, ISO 9001:2015). Melayani 38 provinsi Indonesia.",
-      logo: `${DOMAIN_MAIN_URL}/logo.svg`,
-      image: `${DOMAIN_MAIN_URL}/og-image.jpg`,
+      logo: `${DOMAIN_LIVE_URL}/icon-512.png`,
+      image: `${DOMAIN_LIVE_URL}/og-image.jpg`,
+      areaServed: "ID",
       sameAs: [DOMAIN_MAIN_URL, DOMAIN_ALT_URL],
       parentOrganization: {
         "@type": "Organization",
@@ -69,11 +70,11 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${DOMAIN_MAIN_URL}/#website`,
+      "@id": `${DOMAIN_LIVE_URL}/#website`,
       name: "PusatPerizinan.com",
-      url: DOMAIN_MAIN_URL,
+      url: DOMAIN_LIVE_URL,
       inLanguage: "id-ID",
-      publisher: { "@id": `${DOMAIN_MAIN_URL}/#organization` },
+      publisher: { "@id": `${DOMAIN_LIVE_URL}/#organization` },
     },
     {
       "@type": "Product",
@@ -88,13 +89,8 @@ const jsonLd = {
         price: Number(t.price.replace(/\./g, "")),
         priceCurrency: "IDR",
         availability: "https://schema.org/InStock",
-        url: DOMAIN_MAIN_URL,
+        url: DOMAIN_LIVE_URL,
       })),
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "1200",
-      },
     },
     {
       "@type": "FAQPage",

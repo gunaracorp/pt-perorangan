@@ -5,6 +5,7 @@ import { Reveal } from "./reveal";
 import {
   waLink,
   WA_DEFAULT_MSG,
+  WA_NUMBER,
   WA_DISPLAY,
   EMAIL,
   DOMAIN_MAIN,
@@ -212,7 +213,7 @@ export function Footer() {
 
         <div className="mt-12 border-t border-[#7C3AED]/10 pt-7">
           <p className="text-center text-xs leading-relaxed text-[#241A4F]/40">
-            © 2026 {DOMAIN_MAIN}. Seluruh hak cipta dilindungi. Beroperasi di bawah payung
+            © {new Date().getFullYear()} {DOMAIN_MAIN}. Seluruh hak cipta dilindungi. Beroperasi di bawah payung
             hukum {LEGAL_UMBRELLA} — badan usaha resmi terdaftar Kemenkumham RI ({LEGAL_REG}) ·{" "}
             <a href={DOMAIN_MAIN_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95]">
               {DOMAIN_MAIN}
@@ -224,7 +225,15 @@ export function Footer() {
           </p>
           <p className="mt-2 text-center text-[11px] text-[#241A4F]/30">
             Website resmi {DOMAIN_MAIN}. Pembayaran hanya via QRIS resmi NMID {QRIS_NMID} a.n.{" "}
-            {QRIS_MERCHANT}. WhatsApp {WA_DISPLAY}.
+            {QRIS_MERCHANT}. WhatsApp{" "}
+            <a
+              href={`https://wa.me/${WA_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#6D28D9] transition-colors hover:text-[#4C1D95]"
+            >
+              {WA_DISPLAY}
+            </a>.
           </p>
         </div>
       </div>

@@ -250,7 +250,7 @@ export function Payment() {
             <div className="flex flex-1 items-start gap-4 rounded-2xl border border-red-400/20 bg-red-500/[0.06] px-6 py-5">
               <ShieldAlert className="mt-0.5 h-5.5 w-5.5 shrink-0 text-red-400/90" />
               <p className="text-sm leading-relaxed text-[#241A4F]/70">
-                <span className="font-bold text-red-300">Waspadai penipuan!</span>{" "}
+                <span className="font-bold text-red-700">Waspadai penipuan!</span>{" "}
                 Pembayaran HANYA via QRIS ber-NMID {QRIS_NMID} a.n. {QRIS_MERCHANT}.{" "}
                 <span className="font-semibold">
                   Kami tidak memiliki dan tidak pernah memakai rekening pribadi mana pun.

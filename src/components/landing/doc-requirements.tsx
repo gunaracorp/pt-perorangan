@@ -39,7 +39,7 @@ export function DocRequirements() {
             return (
               <Reveal key={doc.title} delay={i * 120} variant="scale">
                 <div className="glass gold-hairline group relative h-full overflow-hidden rounded-2xl p-6 md:p-7">
-                  <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#7C3AED]/10 blur-2xl transition-opacity duration-500 group-hover:opacity-150" />
+                  <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#7C3AED]/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
                   <div className="flex items-center gap-4">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#7C3AED]/35 bg-gradient-to-br from-[#7C3AED]/20 to-transparent transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
                       <Icon className="h-7 w-7 text-[#6D28D9]" />

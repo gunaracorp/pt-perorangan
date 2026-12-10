@@ -38,7 +38,7 @@ const CARDS = [
   {
     icon: FileCheck2,
     title: "Diperiksa Dua Kali",
-    desc: "Setiap berkas melewati dual-review khas metodologi Mic Kinsey sebelum masuk sistem — itulah rahasia tingkat keberhasilan 98% kami.",
+    desc: "Setiap berkas melewati dual-review khas metodologi McKinsey sebelum masuk sistem — itulah rahasia tingkat keberhasilan 98% kami.",
     span: "md:col-span-2",
     big: true,
   },
@@ -81,7 +81,7 @@ export function Advantages() {
           <p className="mt-5 text-[15px] leading-relaxed text-[#241A4F]/60">
             Semua keuntungan badan hukum PT — tanpa biaya notaris, tanpa mitra, tanpa
             modal ratusan juta. Diurus PusatPerizinan.com di bawah payung hukum
-            GConsultant, tersertifikasi ISO 9001:2015, berakar dari Mic Kinsey sejak 2009.
+            GConsultant, tersertifikasi ISO 9001:2015, berakar dari McKinsey sejak 2009.
           </p>
         </Reveal>
 
@@ -150,7 +150,7 @@ export function Advantages() {
             <div className="relative grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.3em] text-[#7C3AED]">
-                  WARISAN MIC KINSEY · SEJAK 2009
+                  WARISAN MCKINSEY · SEJAK 2009
                 </p>
                 <p className="font-serif-lux mt-4 text-xl font-medium leading-relaxed text-[#241A4F]/85 md:text-2xl">
                   “Legalitas bukan biaya, melainkan{" "}

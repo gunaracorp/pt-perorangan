@@ -92,7 +92,7 @@ export function Testimonials() {
                       className={`h-1.5 rounded-full transition-all duration-400 ${
                         i === index
                           ? "w-8 bg-gradient-to-r from-[#7C3AED] to-[#6D28D9]"
-                          : "w-3 bg-[#7C3AED]/20 hover:bg-[#7C3AED]/[0.05]0"
+                          : "w-3 bg-[#7C3AED]/20 hover:bg-[#7C3AED]/40"
                       }`}
                     />
                   ))}

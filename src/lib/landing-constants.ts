@@ -13,6 +13,12 @@ export const WA_NUMBER = "6281316516524";
 export const WA_DISPLAY = "+62 813-1651-6524";
 export const EMAIL = "halo@pusatperizinan.com";
 
+/** Domain deployment aktif (www.ptperorangan.web.id) — WAJIB dipakai untuk
+ *  canonical, sitemap, robots.txt, Open Graph & JSON-LD agar Google mengindeks
+ *  domain yang benar-benar melayani situs. */
+export const DOMAIN_LIVE = "www.ptperorangan.web.id";
+export const DOMAIN_LIVE_URL = "https://www.ptperorangan.web.id";
+
 /** Jaringan domain resmi PusatPerizinan.com */
 export const DOMAIN_MAIN = "pusatperizinan.com";
 export const DOMAIN_MAIN_URL = "https://pusatperizinan.com";

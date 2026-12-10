@@ -298,7 +298,7 @@ export default function AdminPage() {
         {/* Kartu statistik */}
         <section className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard icon={Users} label="Total Order" value={String(stats?.total ?? 0)} sub="sejak landing aktif" />
-          <StatCard icon={Clock} label="Hari Ini" value={String(stats?.today ?? 0)} sub="order masuk 24 jam terakhir" />
+          <StatCard icon={Clock} label="Hari Ini" value={String(stats?.today ?? 0)} sub="order masuk sejak pukul 00.00" />
           <StatCard icon={Inbox} label="Belum Dihubungi" value={String(stats?.baru ?? 0)} sub="status masih Baru" highlight={!!stats?.baru} />
           <StatCard
             icon={Wallet}

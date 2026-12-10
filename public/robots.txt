@@ -1,16 +1,7 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# robots.txt — https://www.ptperorangan.web.id
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
-Sitemap: https://pusatperizinan.com/sitemap.xml
+Sitemap: https://www.ptperorangan.web.id/sitemap.xml

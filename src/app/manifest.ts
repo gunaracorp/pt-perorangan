@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { DOMAIN_MAIN_URL } from "@/lib/landing-constants";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -11,6 +10,11 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#FBFAFF",
     theme_color: "#7C3AED",
-    icons: [{ src: "/logo.svg", sizes: "any", type: "image/svg+xml" }],
+    icons: [
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/logo.svg", sizes: "any", type: "image/svg+xml" },
+    ],
   };
 }

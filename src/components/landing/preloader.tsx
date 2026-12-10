@@ -20,7 +20,7 @@ export function Preloader() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FBFAFF] transition-opacity duration-700 ${
+      className={`preloader-nojs fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FBFAFF] transition-opacity duration-700 ${
         done ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >

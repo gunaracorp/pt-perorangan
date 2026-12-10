@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { DOMAIN_LIVE_URL } from "@/lib/landing-constants";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -19,10 +20,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pusatperizinan.com"),
+  metadataBase: new URL(DOMAIN_LIVE_URL),
   title: "Pendirian PT Perseorangan — 1 Hari Jadi, Mulai Rp750rb | PusatPerizinan.com",
   description:
-    "Pendirian PT Perseorangan resmi di PusatPerizinan.com — payung hukum GConsultant terdaftar Kemenkumham RI (AHU-038293.AH.01.30.Tahun 2024), ISO 9001:2015. PT sah 1 hari kerja: cukup KTP + NPWP + alamat, tanpa notaris. NIB + Sertifikat Pendaftaran + Akta via OSS-RBA. Bayar QRIS resmi, mulai Rp750.000 dari normal Rp2.000.000. Melayani 38 provinsi.",
+    "Pendirian PT Perseorangan resmi 1 hari kerja: cukup KTP + NPWP + alamat, tanpa notaris. NIB, Akta & Sertifikat via OSS-RBA. Mulai Rp750rb, bayar QRIS — konsultasi gratis.",
   keywords: [
     "pendirian PT perseorangan",
     "perseroan perseorangan",
@@ -41,13 +42,15 @@ export const metadata: Metadata = {
     "pusat perizinan",
     "pusatperizinan.com",
     "PusatPerizinan",
+    "ptperorangan.web.id",
+    "pt perorangan web id",
     "GConsultant",
     "gconsultant.web.id",
     "jasa perizinan usaha",
     "konsultan perizinan terpercaya",
     "PT perseorangan gratis konsultasi",
   ],
-  authors: [{ name: "PusatPerizinan.com — GConsultant", url: "https://pusatperizinan.com" }],
+  authors: [{ name: "PusatPerizinan.com — GConsultant", url: DOMAIN_LIVE_URL }],
   creator: "PusatPerizinan.com",
   publisher: "GConsultant (payung hukum PusatPerizinan.com)",
   alternates: {
@@ -60,7 +63,7 @@ export const metadata: Metadata = {
     description:
       "Cukup KTP + NPWP + alamat, tanpa notaris. NIB + Sertifikat Pendaftaran + Akta Perseorangan terbit via jalur resmi OSS-RBA & Kemenkumham RI. Payung hukum GConsultant — ISO 9001:2015. Bayar QRIS resmi. Konsultasi gratis via WhatsApp.",
     siteName: "PusatPerizinan.com",
-    url: "https://pusatperizinan.com",
+    url: "/",
     type: "website",
     locale: "id_ID",
     images: [
@@ -90,7 +93,17 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: { icon: "/logo.svg", apple: "/logo.svg" },
+  verification: {
+    google: "google0250c961172ff37b",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/logo.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   other: {
     "geo.region": "ID-JB",
     "geo.placename": "Tasikmalaya, Jakarta Selatan",
@@ -113,6 +126,14 @@ export default function RootLayout({
       <body
         className={`${playfair.variable} ${manrope.variable} antialiased bg-[#FBFAFF] text-[#241A4F]`}
       >
+        {/* Fallback no-JS: preloader disembunyikan & animasi reveal dimatikan
+            agar crawler/non-JS user tidak melihat halaman kosong (SEO + a11y). */}
+        <noscript>
+          <style>{`
+            .preloader-nojs { display: none !important; }
+            .reveal, .split-words .word-rise { opacity: 1 !important; transform: none !important; }
+          `}</style>
+        </noscript>
         {children}
         <Toaster />
       </body>

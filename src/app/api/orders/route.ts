@@ -2,9 +2,37 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { isAuthed, unauthorized } from "@/lib/admin-auth";
 import { PRICING_TIERS } from "@/lib/landing-constants";
-import { isOrderStatus } from "@/lib/order-status";
 
 export const dynamic = "force-dynamic";
+
+/** Rate limiter sederhana in-memory (per instance serverless).
+ *  Mencegah spam lead meniban database SQLite. 5 POST per IP per 10 menit. */
+const RATE_WINDOW_MS = 10 * 60_000;
+const RATE_LIMIT = 5;
+const RATE = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const hits = (RATE.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (hits.length >= RATE_LIMIT) {
+    RATE.set(ip, hits);
+    return true;
+  }
+  hits.push(now);
+  RATE.set(ip, hits);
+  // housekeeping: buang IP yang sudah kosong agar map tidak tumbuh tanpa batas
+  if (RATE.size > 5000) {
+    for (const [k, v] of RATE) {
+      if (v.every((t) => now - t >= RATE_WINDOW_MS)) RATE.delete(k);
+    }
+  }
+  return false;
+}
+
+function clientIp(req: Request): string {
+  const fwd = req.headers.get("x-forwarded-for");
+  return fwd ? fwd.split(",")[0].trim() : "unknown";
+}
 
 type Stats = {
   total: number;
@@ -63,6 +91,13 @@ export async function GET(req: Request) {
 /** POST /api/orders — PUBLIK. Dipakai formulir pendaftaran landing page.
  *  Server yang menentukan pkgName & pkgPrice dari PRICING_TIERS (sumber kebenaran). */
 export async function POST(req: Request) {
+  if (isRateLimited(clientIp(req))) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan. Coba lagi nanti." },
+      { status: 429 },
+    );
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -106,18 +141,4 @@ export async function POST(req: Request) {
   });
 
   return NextResponse.json({ ok: true, id: order.id }, { status: 201 });
-}
-
-/** PATCH /api/orders — auth. Update status cepat tanpa body id tunggal? Tidak dipakai. */
-export async function PATCH(req: Request) {
-  if (!isAuthed(req)) return unauthorized();
-  const body = (await req.json().catch(() => null)) as { id?: string; status?: string } | null;
-  if (!body?.id || !isOrderStatus(body.status)) {
-    return NextResponse.json({ error: "id & status wajib." }, { status: 400 });
-  }
-  const updated = await db.order.update({
-    where: { id: body.id },
-    data: { status: body.status },
-  });
-  return NextResponse.json({ ok: true, order: updated });
 }
