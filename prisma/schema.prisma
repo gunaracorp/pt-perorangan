@@ -1,12 +1,13 @@
 // Prisma schema — PusatPerizinan.com Landing Page
-// V12: model Order untuk dashboard admin real-time
+// V13: PostgreSQL managed (Prisma Postgres / Neon / Supabase) — siap "super web app"
+// Provider ini kompatibel dengan SEMUA host Postgres: cukup ganti DATABASE_URL.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -29,3 +30,31 @@ model Order {
   @@index([status])
   @@index([createdAt])
 }
+
+/// Contoh model siap pakai untuk pengembangan "super web app" (halaman banyak).
+/// Aktifkan dengan menghapus komentar lalu jalankan `npm run db:push`.
+/// Tambahkan relasi baru dengan bebas — Postgres mendukung FK & join penuh.
+// model BlogPost {
+//   id        String   @id @default(cuid())
+//   slug      String   @unique
+//   title     String
+//   excerpt   String?
+//   content   String
+//   published Boolean  @default(false)
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+//
+//   @@index([published, createdAt])
+// }
+
+// model Testimonial {
+//   id        String   @id @default(cuid())
+//   name      String
+//   biz       String? // bidang usaha klien
+//   message   String
+//   rating    Int      @default(5) // 1..5
+//   approved  Boolean  @default(false)
+//   createdAt DateTime @default(now())
+//
+//   @@index([approved])
+// }

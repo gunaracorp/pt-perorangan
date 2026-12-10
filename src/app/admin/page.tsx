@@ -508,7 +508,7 @@ export default function AdminPage() {
         </section>
 
         <p className="mt-6 text-center text-[11px] text-[#B9A7E8]/50">
-          Data tersimpan di SQLite via Prisma · halaman ini noindex · akses diproteksi
+          Data tersimpan di PostgreSQL via Prisma · halaman ini noindex · akses diproteksi
           password ADMIN_PASSWORD
         </p>
       </div>

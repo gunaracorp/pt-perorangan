@@ -52,3 +52,9 @@ prompt
 server.log
 # Skills directory
 /skills/
+# database lokal (SQLite legacy) — produksi pakai PostgreSQL managed
+/db/*.db
+/db/
+
+# contoh env boleh di-commit
+!.env.example

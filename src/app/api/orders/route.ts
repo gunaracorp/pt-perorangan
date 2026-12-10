@@ -6,7 +6,7 @@ import { PRICING_TIERS } from "@/lib/landing-constants";
 export const dynamic = "force-dynamic";
 
 /** Rate limiter sederhana in-memory (per instance serverless).
- *  Mencegah spam lead meniban database SQLite. 5 POST per IP per 10 menit. */
+ *  Mencegah spam lead meniban database. 5 POST per IP per 10 menit. */
 const RATE_WINDOW_MS = 10 * 60_000;
 const RATE_LIMIT = 5;
 const RATE = new Map<string, number[]>();

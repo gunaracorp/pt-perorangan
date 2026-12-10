@@ -220,7 +220,7 @@ flowchart TB
         LP --> UI["shadcn/ui · Framer Motion"]
     end
     subgraph SERVER["⚙️ Backend — API Routes + Prisma"]
-        API["/api route.ts"] --> DB[("SQLite<br/>db/custom.db")]
+        API["/api route.ts"] --> DB[("PostgreSQL managed<br/>Prisma Postgres (free tier)")]
     end
     CLIENT -- fetch --> SERVER
 ```
@@ -236,7 +236,7 @@ flowchart TB
 | Styling | Tailwind CSS 4 · `tailwindcss-animate` · tema Royal Amethyst custom |
 | Animasi | Framer Motion 12 · animasi CSS/SMIL custom |
 | Form & Validasi | React Hook Form 7 · Zod 4 |
-| Database | Prisma 6 + SQLite (siap migrasi ke PostgreSQL) |
+| Database | Prisma 6 + **PostgreSQL managed** (Prisma Postgres free tier — kompatibel Neon/Supabase) |
 | Bahasa | TypeScript 5 (strict) |
 | Runtime & Tooling | Bun 1.3 · ESLint 9 |
 
@@ -269,11 +269,11 @@ pt-perorangan/
 │       ├── 📄 admin-auth.ts   # V12: verifikasi password & cookie (timing-safe)
 │       ├── 📄 db.ts           # Prisma client singleton
 │       └── 📄 utils.ts        # cn() helper
-├── 📂 prisma/schema.prisma    # Skema database
-├── 📂 public/                 # og-image, logo, QRIS, robots.txt
+├── 📂 prisma/schema.prisma    # Skema database (PostgreSQL — siap ditambah model baru)
+├── 📂 public/                 # og-image, logo, QRIS, robots.txt, favicon & verifikasi Google
 ├── 📂 docs/                   # 🎬 Aset animasi README (8 SVG) +
 │   │                          #   📸 screenshots/live-feed-popup.png
-└── 📂 db/custom.db            # Database SQLite
+├── 📄 .env.example            # Contoh environment (DATABASE_URL, ADMIN_PASSWORD)
 ```
 
 <details>
@@ -319,11 +319,12 @@ cd pt-perorangan
 # 2. Instal 895 paket (lockfile bawaan)
 bun install
 
-# 3. Siapkan environment
-echo "DATABASE_URL=file:$(pwd)/db/custom.db" > .env
+# 3. Siapkan environment — pakai database PostgreSQL free tier (lihat seksi berikutnya)
+cp .env.example .env
+# edit .env: isi DATABASE_URL (Postgres) & ADMIN_PASSWORD
 
-# 4. Generate Prisma Client
-bun run db:generate
+# 4. Buat tabel di database + generate Prisma Client
+bun run db:push
 
 # 5. Jalankan development server
 bun run dev
@@ -346,7 +347,7 @@ Buka **http://localhost:3000** — halaman live dalam < 2 detik. 🎉
 ### Variabel Environment
 
 ```env
-DATABASE_URL=file:/absolut/path/ke/db/custom.db
+DATABASE_URL=postgres://user:password@host:5432/postgres?sslmode=require
 ADMIN_PASSWORD=password-admin-anda   # untuk login /admin
 ```
 
@@ -447,13 +448,51 @@ Ya. Beroperasi di bawah payung hukum **GConsultant** — terdaftar Kemenkumham R
 
 ---
 
+## 🗄️ Database — Free Tier PostgreSQL
+
+Produksi memakai **PostgreSQL managed** (provider `postgresql` di `schema.prisma`) — bukan SQLite
+lagi, supaya lead tersimpan permanen di serverless (Vercel) dan siap dikembangkan jadi
+super web app (banyak halaman, banyak model, relasi penuh). Pilihan host gratis:
+
+| Host | Free Tier | Catatan |
+|---|---|---|
+| **Prisma Postgres** ⭐ | 2 GB storage · 200rb operasi/bln · 50 database · tanpa kartu kredit | Pooling PgBouncer bawaan, paling mulus dengan Prisma |
+| **Neon** | 1 GB storage/proyek · 100 CU-jam/bln · 100 proyek | Serverless, scale-to-zero |
+| **Supabase** | 500 MB · 2 proyek | Pause otomatis setelah 7 hari tidak aktif — kurang cocok produksi |
+| **Turso** | 5 GB · 100 database · 500jt row-read/bln | SQLite di edge — butuh `@prisma/adapter-libsql` |
+| **MongoDB Atlas** | 512 MB (M0) | Provider `mongodb` — skema perlu diubah |
+| **Vercel Postgres** | 256 MB | Karena Neon — lebih kecil dari Neon langsung |
+
+> Rekomendasi: **Prisma Postgres Free** — 2 GB & 200rb operasi/bulan jauh melampaui kebutuhan
+> lead capture (tiap lead ≈ 2 operasi), dan string koneksi `postgres://` biasa: kalau nanti
+> pindah ke Neon/Supabase cukup ganti `DATABASE_URL` di Vercel, tanpa ubah kode.
+
+### Setup Prisma Postgres (± 3 menit)
+
+```bash
+# 1. Buat database gratis (ikutkan login prisma.io)
+npx create-db@latest
+
+# 2. Salin connection string POOLED dari output/dashboard
+#    → isi ke .env lokal dan ke Vercel → Settings → Environment Variables
+DATABASE_URL="postgres://...@db.prisma.io:5432/postgres?sslmode=require"
+
+# 3. Buat tabel Order di database remote
+npm run db:push
+```
+
+Set juga `ADMIN_PASSWORD` di Vercel untuk login `/admin`.
+
+---
+
 ## ☁️ Deploy
 
 ### Vercel (disarankan)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgunaracorp%2Fpt-perorangan&env=DATABASE_URL)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgunaracorp%2Fpt-perorangan&env=DATABASE_URL%2CADMIN_PASSWORD)
 
-Set `DATABASE_URL` pada Environment Variables → Deploy. Selesai.
+Set `DATABASE_URL` (PostgreSQL — lihat seksi *Database — Free Tier*) dan `ADMIN_PASSWORD`
+pada Environment Variables → Deploy. Selesai.
 
 ### Server Sendiri (standalone)
 

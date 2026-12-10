@@ -9,6 +9,29 @@ SOURCE_DB_PATH="$SOURCE_DB_DIR/custom.db"
 TARGET_DB_DIR="$BUILD_DIR/db"
 TARGET_DB_PATH="$TARGET_DB_DIR/custom.db"
 
+# V13 — deteksi provider datasource di prisma/schema.prisma.
+# Jika provider BUKAN sqlite (mis. postgresql untuk Prisma Postgres/Neon/Supabase),
+# bootstrap database SQLite lokal dilewati: struktur tabel disinkronkan ke DB
+# managed lewat `npm run db:push` dengan DATABASE_URL remote (sekali setelah
+# membuat database), dan build tidak lagi menyiapkan file custom.db.
+SCHEMA_FILE="$PROJECT_DIR/prisma/schema.prisma"
+if [ -f "$SCHEMA_FILE" ]; then
+    # Ambil provider di dalam blok `datasource db { ... }` (bukan blok generator).
+    PROVIDER="$(awk '
+        /^datasource[[:space:]]/ { in_ds = 1 }
+        in_ds && /^[[:space:]]*provider[[:space:]]*=/ {
+            if (match($0, /"[^"]+"/)) print substr($0, RSTART + 1, RLENGTH - 2)
+            exit
+        }
+        in_ds && /^[[:space:]]*}/ { exit }
+    ' "$SCHEMA_FILE")"
+    if [ -n "$PROVIDER" ] && [ "$PROVIDER" != "sqlite" ]; then
+        echo "ℹ️  Prisma datasource provider = $PROVIDER (bukan sqlite)."
+        echo "    Lewati bootstrap database lokal — tabel dibuat via 'db:push' ke DATABASE_URL managed."
+        exit 0
+    fi
+fi
+
 mkdir -p "$TARGET_DB_DIR"
 
 if [ -f "$SOURCE_DB_PATH" ]; then
